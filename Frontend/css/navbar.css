@@ -50,7 +50,7 @@
     transform: translateY(-5px);
 }
 
-@media(max-width: 1200px){
+@media(max-width: 1024px){
     .menu-custom .nav-link:hover {
         padding: 10px;
         color: #E8E7E3;
@@ -63,7 +63,26 @@
         font-weight: 700;
     }
 
-    .navbar-login, .navbar-actions p{
+    .navbar-login,
+    .navbar-actions p{
         display: none;
     }
+}
+
+@media(max-width: 678px){
+
+    .navbar-toggler{
+        width: 50px;
+        height: 50px;
+    }
+
+    .navbar-toggler-icon{
+        font-size: 15px;
+    }
+
+    .navbar-brand img{
+        width: 200px;
+        height: 100%;
+    }
+
 }

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <!-- CSS -->
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="../css/navbar.css">
+        <link rel="stylesheet" href="../css/footer.css">
+        <link rel="stylesheet" href="../css/login.css">
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+
+        <!-- CSS Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+            rel="stylesheet" 
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+            crossorigin="anonymous">
+</head>
+<body>
+
+    <!-- Navbar -->
+        <header id="navbar"></header>
+    
+        <!-- Main -->
+        <main>
+
+            <!-- Login section -->
+            <section class="login-container px-5 pt-3 pb-5">
+
+                <!-- Bread Navigation -->
+                <div class="breadcoumb-container col-12 mb-5">
+                    <h6 class="breadcoumb-text">
+                        Inicio / Cuenta / Iniciar sesión
+                    </h6>
+                </div>
+
+                <!-- Login content -->
+                <div class="login-content row d-flex">
+
+                    <!-- Login image -->
+                    <div class="login-image col-lg-6">
+                        <img src="../assets/images/login/image-login.png" alt="Imagen Login">
+                    </div>
+
+                    <!-- Authentication form -->
+                    <div class="login-forms col-12 col-lg-6 d-flex flex-column justify-content-between">
+                        
+                        <!-- Login form section -->
+                        <div class="login-form d-flex flex-column">
+
+                            <!-- Login Titles -->
+                            <h2 class="login-form-subtitle">
+                                TU CUENTA PURE
+                            </h2>
+                            <h1 class="login-form-title">
+                                Iniciar sesión.
+                            </h1>
+                            <p class="login-form-desc">
+                                Accede con tu correo electrónico y contraseña.
+                            </p>
+
+                            <!-- Login form -->
+                            <form class="login-form">
+
+                                <!-- Email -->
+                                <div class="form-group mb-3">
+                                    <label for="email" class="form-label">
+                                        Correo electrónico
+                                    </label>
+                                    <input type="email" class="form-control" 
+                                        id="email" aria-describedby="emailHelp" 
+                                        required placeholder="nombre@ejemplo.com">
+                                </div>
+
+                                <!-- Password -->
+                                <div class="form-group mb-3">
+                                    <label for="password" class="form-label">
+                                        Contraseña
+                                    </label>
+                                    <input type="password" class="form-control" 
+                                        required id="password">
+                                </div>
+
+                                <!-- Login form options -->
+                                <div class="form-options mt-4 mb-4 form-check d-flex justify-content-between">
+                                    
+                                    <!-- Checkbox -->
+                                    <div class="form-checkbox">
+                                        <input type="checkbox" class="form-check-input" id="remember-me" check>
+                                        <label class="form-check-label" for="exampleCheck1">
+                                            Recordarme
+                                        </label>
+                                    </div>
+
+                                    <!-- Forgot password -->
+                                    <a class="form-forgot-password">
+                                            ¿Olvidaste tu contraseña?
+                                    </a>
+
+                                </div>
+
+                                <!-- Alert -->
+                                <div class="form-alert p-4 mb-4" id="form-alert">
+                                    <h6 class="form-alert-title">
+                                        Revisa tus datos de acceso.
+                                        </h6>
+                                    <p class="form-alert-message m-0">
+                                        No pudimos validar el correo o la contraseña. Estado visual de ejemplo.
+                                    </p>
+                                </div>
+
+                                <!-- Login submit button -->
+                                <button type="submit" class="btn btn-primary">
+                                    Iniciar sesión
+                                </button>
+
+                            </form>
+
+                            <p class="login-register">
+                                <a href="./register.html">
+                                    ¿Es tu primera visita? Crea tu cuenta
+                                </a>
+                            </p>
+
+                        </div>
+
+                        <!-- Recover your access -->
+                        <div class="recovery-form d-flex flex-column gap-2 gap-lg-4">
+
+                            <!-- Recovery Titles -->
+                            <h3 class="recovery-title">
+                                Recupera tu acceso.
+                            </h3>
+                            <p class="recovery-desc">
+                                Escribe el correo asociado a tu cuenta. Si existe, 
+                                recibirás instrucciones para restablecer tu contraseña.
+                            </p>
+
+                            <!-- Recovery form -->
+                            <form class="recovery-form">
+
+                                <!-- Email -->
+                                <div class="form-group mb-4 mb-md-5 mb-lg-5">
+                                    <label for="recovery-email" class="form-label">
+                                        Correo electrónico
+                                    </label>
+                                    <input type="email" class="form-control" 
+                                        id="recovery-email" aria-describedby="emailHelp" 
+                                        required placeholder="nombre@ejemplo.com">
+                                </div>
+
+                                <!-- Recobery submit button -->
+                                <button type="submit" class="btn btn-secondary">
+                                    Enviar enlace de recuperación
+                                </button>
+
+                            </form>
+
+                            <!-- Privacy Notice -->
+                            <p class="recovery-notice">
+                                Por privacidad, la respuesta no confirma si el correo 
+                                está registrado.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer id="footer"></footer>
+
+        <!-- Javascript -->
+        <script type="module" src="../js/main.js"></script>
+        <script type="module" src="../js/login.js"></script>
+
+        <!-- JS Bootstrap -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+            crossorigin="anonymous">
+        </script>
+    
+</body>
+</html>

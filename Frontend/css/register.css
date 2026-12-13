@@ -1,0 +1,168 @@
+.register-container{
+    background: #E8E7E3;
+}
+
+.breadcoumb-text {
+    font-size: 16px;
+    color: #2E313D;
+}
+
+.register-content{
+    justify-content: center;
+}
+
+.register-image img{
+    width: 90%;
+    height: 100%;
+}
+
+.register-form-subtitle{
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #B0000B;
+}
+
+.register-form-title{
+    font-family: "Cormorant Garamond";
+    font-size: 64px;
+    color: #2E313D;
+}
+
+.register-form-desc{
+    font-size: 13px;
+    color: #2E313D;
+}
+
+.register-requirement{
+    font-size: 11px;
+    color: #2E313D;
+}
+
+.form-group label{
+    font-size: 11px;
+    font-weight: 600;
+    color: #2E313D;
+}
+
+.form-group input{
+    width: 100%;
+    height: 52px;
+    padding: 14px;
+    background: #E8E7E3;
+    border: 1px solid #B3B3B3;
+    border-radius: 2px !important;
+}
+
+.form-group input:focus {
+    background-color: #E8E7E3;
+    color: #2E313D;
+    outline: none;
+    border: 1px solid #B0000B;
+    box-shadow: 0 0 8px 2px rgba(255, 0, 0, 0.1);
+}
+
+.form-group select, ::picker(select){
+    appearance: base-select;
+}
+
+.form-group select{
+    width: 100%;
+    height: 52px;
+    padding: 14px;
+    background: #E8E7E3;
+    border: 1px solid #B3B3B3;
+    border-radius: 2px !important;
+}
+
+.form-group option{
+    background-color: #E8E7E3;
+    padding: 5px;
+    border: 1px solid white;
+}
+
+.form-group option:hover {
+    color: white;
+    background-color: #B0000B;
+}
+
+.form-group option:checked{
+    color: white;
+    background-color: #B0000B;
+}
+
+.register-guidance{
+    font-size: 10px;
+    color: #2E313D;
+}
+
+.register-passsword-validation{
+    font-size: 9px;
+    color: #2E313D;
+}
+
+.form-check-input{
+    width: 17px;
+    height: 17px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #E8E7E3 !important;
+    border: 1px solid #2E313D !important;
+    border-radius: 0 !important;
+}
+
+.form-check-input:hover{
+    cursor: pointer;
+}
+
+.form-check-input:focus{
+    box-shadow: 0 0 8px 8px rgba(255, 0, 0, 0.1) !important;
+}
+
+.form-check-input:checked{
+    background-color: #B0000B !important;
+    color: white !important;
+}
+
+.form-checkbox label{
+    font-size: 13px;
+    color: #2E313D;
+}
+
+.btn-primary {
+    width: 100%;
+    height: 52px;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    background: #B0000B !important;
+    color: #E8E7E3 !important;
+    border: 1px solid #B0000B !important;
+    border-radius: 2px !important;
+}
+
+.btn-primary:hover {
+    color: #B0000B !important;
+    background: #E8E7E3 !important;
+    box-shadow: 0 0 8px 8px rgba(255, 0, 0, 0.1) !important;
+}
+
+.register-error{
+    visibility: hidden;
+}
+
+.register-error p{
+    font-size: 10px;
+    color: #B0000B;
+}
+
+.register-policy-status{
+    font-size: 9px;
+    color: 2E313D;
+}
+
+@media(max-width: 1024px){
+    
+    .register-image{
+        display: none;
+    }
+}

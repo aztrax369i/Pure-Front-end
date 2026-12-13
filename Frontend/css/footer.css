@@ -43,8 +43,14 @@
     font-size: 9px;
 }
 
-@media(max-width: 1209px){
-    .footer-bottom p {
+@media(max-width: 768px){
+
+    .footer-description img{
+        width: 110px;
+    }
+
+    .footer-container h4{
         width: 100%;
+        font-size: 10px;
     }
 }

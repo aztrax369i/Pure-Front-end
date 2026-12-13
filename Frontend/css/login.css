@@ -1,0 +1,258 @@
+.login-container{
+    background-color: #E8E7E3;
+}
+
+.breadcoumb-text{
+    font-size: 16px;
+    color: #2E313D;
+}
+
+.login-content{
+    justify-content: center;
+}
+
+.login-image img{
+    width: 100%;
+    max-width: 710px;
+    height: 100%;
+    object-fit: cover;
+}
+
+.login-form-subtitle{
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #B0000B;
+}
+
+.login-form-title{
+    font-family: "Cormorant Garamond";
+    font-size: 64px;
+    color: #2E313D;
+}
+
+.login-form-desc{
+    font-size: 13px;
+    color: #2E313D;
+}
+
+.form-group label{
+    font-size: 12px;
+    font-weight: 600;
+    color: #2E313D;
+}
+
+.form-group input{
+    width: 100%;
+    height: 52px;
+    padding: 14px;
+    background: #E8E7E3;
+    border: 1px solid #B3B3B3;
+    border-radius: 2px !important;
+}
+
+.form-group input:focus{
+    background-color: #E8E7E3;
+    color: #2E313D;
+    outline: none;
+    border: 1px solid #B0000B;
+    box-shadow: 0 0 8px 2px rgba(255, 0, 0, 0.1);
+}
+
+.form-check-input{
+    width: 17px;
+    height: 17px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #E8E7E3 !important;
+    border: 1px solid #2E313D !important;
+    border-radius: 0 !important;
+}
+
+.form-check-input:hover{
+    cursor: pointer;
+}
+
+.form-check-input:focus{
+    box-shadow: 0 0 8px 8px rgba(255, 0, 0, 0.1) !important;
+}
+
+.form-check-input:checked{
+    background-color: #B0000B !important;
+    color: white !important;
+}
+
+.form-checkbox label{
+    font-size: 13px;
+    color: #2E313D;
+}
+
+.form-forgot-password{
+    font-size: 13px;
+    color: #B0000B;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.form-alert{
+    display: none;
+    border: 2px solid #B0000B;
+    border-radius: 3px;
+}
+
+.form-alert-title{
+    font-size: 13px;
+    color: #B0000B;
+    font-weight: 700;
+}
+
+.form-alert-message{
+    font-size: 13px;
+    color: #B0000B;
+}
+
+.btn{
+    width: 100%;
+    height: 52px;
+}
+
+.btn-primary{
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    background: #B0000B !important;
+    color: #E8E7E3 !important;
+    border: 1px solid #B0000B !important;
+    border-radius: 2px !important;
+}
+
+.btn-primary:hover{
+    color: #B0000B !important;
+    background: #E8E7E3 !important;
+    box-shadow: 0 0 8px 8px rgba(255, 0, 0, 0.1) !important;
+}
+
+.login-register a{
+    font-size: 13px;
+    color: #2E313D;
+    text-decoration: none;
+}
+
+.login-register a:hover{
+    color: #B0000B;
+}
+
+.recovery-title{
+    font-size: 45px;
+    font-family: "Cormorant Garamond";
+    color: #2E313D;
+}
+
+.recovery-desc{
+    font-size: 13px;
+    color: #2E313D;
+}
+
+.btn-secondary {
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    background: #E8E7E3 !important;
+    color: #2E313D !important;
+    border: 1px solid #B3B3B3 !important;
+    border-radius: 2px !important;
+}
+
+.btn-secondary:hover {
+    color: #B0000B !important;
+    box-shadow: 0 0 8px 8px rgba(255, 0, 0, 0.1) !important;
+}
+
+.recovery-notice{
+    font-size: 11px;
+    color: #2E313D;
+}
+
+@media(max-width: 992px){
+
+    .login-content{
+        width: 100%;
+    }
+    
+    .login-image{
+        display: none;
+    }
+}
+
+@media(max-width: 768px){
+
+    .navbar-collapse{
+        width: 100%;
+    }
+
+    .login-form{
+        gap: 20px;
+    }
+
+    .breadcoumb-text {
+        font-size: 13px;
+    }
+
+    .login-form-subtitle{
+        font-size: 12px;
+    }
+
+    .login-form-title{
+        font-size: 45px;
+        line-height: 2.3rem;
+    }
+    
+    .login-form-desc{
+        font-size: 10px;
+    }
+
+    .form-group label{
+        font-size: 10px;
+    }
+
+    .form-group input{
+        font-size: 14px;
+        height: 40px;
+    }
+
+    .form-checkbox label{
+        font-size: 10px;
+    }
+
+    .form-forgot-password{
+        font-size: 10px;
+    }
+
+    .btn{
+        height: 52px;
+    }
+
+    .btn-primary,
+    .btn-secondary{
+        font-size: 10px;
+    }
+
+    .login-register a{
+        font-size: 10px;
+    }
+
+    .recovery-title{
+        font-size: 30px;
+    }
+
+    .recovery-desc{
+        font-size: 10px;
+    }
+
+    .form-alert{
+        padding: 20px;
+    }
+
+    .form-alert-title,
+    .form-alert-message{
+        font-size: 10px;
+    }
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+
+    <!-- CSS -->
+        <link rel="stylesheet" href="../css/style.css">
+        <link rel="stylesheet" href="../css/navbar.css">
+        <link rel="stylesheet" href="../css/footer.css">   
+        <link rel="stylesheet" href="../css/register.css">
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+
+        <!-- CSS Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
+            rel="stylesheet" 
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+            crossorigin="anonymous">
+</head>
+<body>
+
+    <!-- Navbar -->
+        <header id="navbar"></header>
+    
+        <!-- Main -->
+        <main>
+
+            <!-- Register section -->
+            <section class="register-container px-5 pt-3 pb-5">
+
+                <!-- Bread Navigation -->
+                <div class="breadcoumb-container col-12 mb-5">
+                    <h6 class="breadcoumb-text">
+                        Inicio / Cuenta / Crear cuenta
+                    </h6>
+                </div>
+
+                <!-- Register content -->
+                <div class="register-content row d-flex">
+
+                    <!-- Register image -->
+                    <div class="register-image col-12 col-lg-6">
+                        <img src="../assets/images/register/image-register.png" alt="Imagen Register">
+                    </div>
+
+                    <!-- Register form -->
+                    <div class="register-form-container col-12 col-lg-6 d-flex flex-column gap-2">
+                        
+                        <!-- Register titles -->
+                        <h2 class="register-form-subtitle">
+                                BIENVENIDO A PURE
+                            </h2>
+                            <h1 class="register-form-title">
+                                Crea tu cuenta.
+                            </h1>
+                            <p class="register-form-desc">
+                                ¿Ya tienes cuenta? Iniciar sesión
+                            </p>
+                            <p class="register-requirement">
+                                * Campos obligatorios · Datos de demostración
+                            </p>
+
+                            <!-- Register form -->
+                            <form class="register-form d-flex flex-column gap-1">
+
+                                <div class="register-personal-names row">
+                                    <!-- Nombre -->
+                                    <div class="form-group col-6 mb-3">
+                                        <label for="name" class="form-label">
+                                            Nombre
+                                        </label>
+                                        <input type="text" class="form-control" 
+                                            id="name" aria-describedby="nameHelp"
+                                            required placeholder="nombre de ejemplo">
+                                    </div>
+
+                                    <!-- Apellidos -->
+                                    <div class="form-group col-6 mb-3">
+                                        <label for="lastname" class="form-label">
+                                        Apellidos
+                                        </label>
+                                        <input type="text" class="form-control" 
+                                            id="lastname" aria-describedby="lastnameHelp" 
+                                            required placeholder="Tus apellidos">
+                                    </div>
+                                </div>
+
+                                <!-- Email -->
+                                <div class="form-group mb-3">
+                                    <label for="email" class="form-label">
+                                        Correo electrónico
+                                    </label>
+                                    <input type="email" class="form-control" 
+                                        id="email" aria-describedby="emailHelp" 
+                                        required placeholder="nombre@ejemplo.com">
+                                </div>
+
+                                <p class="register-guidance">
+                                    Usarás este correo para acceder a tu cuenta.
+                                </p>
+
+                                <div class="register-aditional-data row">
+                                    
+                                    <!-- Teléfono -->
+                                    <div class="form-group col-6 mb-3">
+                                        <label for="name" class="form-label">
+                                            Teléfono (opcional)
+                                        </label>
+                                        <input type="phone" class="form-control" 
+                                            id="phone" aria-describedby="numberHelp"
+                                            maxlength="10" 
+                                            placeholder="Tu Teléfono">
+                                    </div>
+
+                                    <!-- Sector profesional -->
+                                    <div class="form-group col-6 mb-3">
+                                        <label for="lastname" class="form-label">
+                                        Sector profesional (opcional)
+                                        </label>
+                                        <select name="sector-profesional" 
+                                            id="sector-profesional">
+                                            <option value="medico">Médico</option>
+                                            <option value="dentista">Dentista</option>
+                                            <option value="veterinario">Veterinario</option>
+                                        </select>
+                                    </div>
+                                    
+                                </div>
+
+                                <!-- Password -->
+                                <div class="form-group mb-3">
+                                    <label for="password" class="form-label">
+                                        Contraseña *
+                                    </label>
+                                    <input type="password" class="form-control" 
+                                        required id="password">
+                                </div>
+
+                                <p class="register-guidance">
+                                    Usa al menos 8 caracteres, una letra y un número.
+                                </p>
+
+                                <p class="register-passsword-validation">
+                                    Longitud válida · Incluye letras y números
+                                </p>
+
+                                <!-- Confirm password -->
+                                <div class="form-group mb-3">
+                                    <label for="password" class="form-label">
+                                        Confirmar contraseña *
+                                    </label>
+                                    <input type="password" class="form-control" 
+                                        required id="confirm-password">
+                                </div>
+
+                                <p class="register-guidance">
+                                    Las contraseñas no coinciden. Vuelve a escribirla.
+                                </p>
+
+                                <!-- Tems and conditions -->
+                                <div class="form-checkbox-tems d-flex flex-row gap-2 mb-3">
+                                    <input type="checkbox" class="form-check-input" id="terms" 
+                                        checked required>
+                                    <label class="form-check-label" for="terms">
+                                        Acepto los términos de uso y el aviso de privacidad para crear mi cuenta. *
+                                    </label>
+                                </div>
+
+                                <!-- News -->
+                                <div class="form-checkbox-news d-flex flex-row gap-2 mb-3">
+                                    <input type="checkbox" class="form-check-input" id="news">
+                                    <label class="form-check-label" for="news">
+                                        Quiero recibir novedades de la colección PURE (opcional).
+                                    </label>
+                                </div>
+
+                                <!-- Login submit button -->
+                                <button type="submit" class="btn-primary mb-3">
+                                    Crear cuenta
+                                </button>
+                            </form>
+
+                            <div class="register-error">
+                                <p>
+                                    Completa tus apellidos y corrige la confirmación para continuar.
+                                </p>
+                            </div>
+
+                            <p class="register-policy-status">
+                                **Tus datos personales son tratados de acuerdo a la ley de Protección de Datos
+                            </p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer id="footer"></footer>
+
+        <!-- Javascript -->
+        <script type="module" src="../js/main.js"></script>
+        <script type="module" src="../js/register.js"></script>
+
+        <!-- JS Bootstrap -->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" 
+            crossorigin="anonymous">
+        </script>
+    
+</body>
+</html>
