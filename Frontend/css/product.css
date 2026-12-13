@@ -116,3 +116,56 @@
     border-radius: 2px;
     padding: 2rem;
 }
+
+
+/* Checkbox y label en #b0000b al seleccionarse */
+
+.CatalogoLayout .form-check-input {
+    background-color: transparent;
+    border: 1.5px solid #141414;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.CatalogoLayout .form-check-input:checked {
+    background-color: #b0000b;
+    border-color: #b0000b;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+}
+
+
+/* Solo mostrar resplandor sí el checkbox está marcado */
+
+.CatalogoLayout .form-check-input:checked:focus {
+    border-color: #b0000b;
+    box-shadow: 0 0 0 0.2rem rgba(176, 0, 11, 0.2);
+}
+
+
+/* Al desmarcar el checkbox o enfocarlo sin marcar, sin sombra */
+
+.CatalogoLayout .form-check-input:not(:checked):focus {
+    border-color: #141414;
+    box-shadow: none;
+}
+
+.CatalogoLayout .form-check-input:not(:checked):hover {
+    border-color: #b0000b;
+    box-shadow: none;
+}
+
+.CatalogoLayout .form-check-label {
+    color: #141414;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.15s ease;
+}
+
+
+/* Se colorea el label cuando el checkbox está marcado */
+
+.CatalogoLayout .form-check-input:checked+.form-check-label {
+    color: #b0000b !important;
+    font-weight: 500;
+}

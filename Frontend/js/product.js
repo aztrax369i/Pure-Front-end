@@ -5,14 +5,14 @@ const SELECTED_PRODUCT_KEY = "producto_seleccionado_pure";
 const DETALLE_URL = "./shopping_cart.html";
 
 const COLORES_HEX = {
-    "Blanco": "#ffffff",
-    "Negro": "#141414",
+    Blanco: "#ffffff",
+    Negro: "#141414",
     "Azul petróleo": "#2c3542",
     "Azul marino": "#1b293b",
     "Verde botella": "#1b4332",
     "Verde bandera": "#006847",
     "Verde militar": "#4b5320",
-    "Verde menta": "#95d5b2"
+    "Verde menta": "#95d5b2",
 };
 
 function formatearCorte(genero) {
@@ -41,7 +41,8 @@ function renderizarProductos() {
 
     productos.forEach((producto) => {
         const coloresUnicos = [...new Set(producto.variantes.map((v) => v.color))];
-        const precioInicial = producto.variantes.length > 0 ? producto.variantes[0].precio : 0;
+        const precioInicial =
+            producto.variantes.length > 0 ? producto.variantes[0].precio : 0;
         const corteTexto = formatearCorte(producto.genero);
 
         const puntosColorHTML = coloresUnicos
@@ -92,7 +93,6 @@ function renderizarProductos() {
             </a>
         `;
 
-
         const linkCard = col.querySelector(".pure-product-card-link");
         linkCard.addEventListener("click", () => {
             localStorage.setItem(SELECTED_PRODUCT_KEY, JSON.stringify(producto));
@@ -102,4 +102,33 @@ function renderizarProductos() {
     });
 }
 
-document.addEventListener("DOMContentLoaded", renderizarProductos);
+function configurarRestablecerFiltros() {
+    const contenedorFiltros = document.querySelector(".CatalogoLayout aside");
+    if (!contenedorFiltros) return;
+
+    const botones = contenedorFiltros.querySelectorAll("button");
+    const btnRestablecer = Array.from(botones).find((btn) =>
+        btn.textContent.trim().toLowerCase().includes("restablecer"),
+    );
+
+    if (!btnRestablecer) return;
+
+    btnRestablecer.addEventListener("click", (e) => {
+        e.preventDefault();
+
+        const checkboxes = contenedorFiltros.querySelectorAll(
+            'input[type="checkbox"]',
+        );
+        checkboxes.forEach((checkbox) => {
+            checkbox.checked = false;
+            checkbox.blur();
+        });
+
+        btnRestablecer.blur();
+    });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    renderizarProductos();
+    configurarRestablecerFiltros();
+});
