@@ -1,8 +1,30 @@
 import { catalogo } from "./catalog.js";
 
 const STORAGE_KEY = "catalogo_pure";
+const SELECTED_PRODUCT_KEY = "producto_seleccionado_pure";
+const DETALLE_URL = "./shopping_cart.html";
 
-// Guardar en localStorage si aún no existe (o actualizarlo) y recuperarlo
+const COLORES_HEX = {
+    "Blanco": "#ffffff",
+    "Negro": "#141414",
+    "Azul petróleo": "#2c3542",
+    "Azul marino": "#1b293b",
+    "Verde botella": "#1b4332",
+    "Verde bandera": "#006847",
+    "Verde militar": "#4b5320",
+    "Verde menta": "#95d5b2"
+};
+
+function formatearCorte(genero) {
+    if (genero === "Hombre") return "Corte masculino";
+    if (genero === "Mujer") return "Corte femenino";
+    return genero;
+}
+
+function formatearPrecio(precio) {
+    return `$${Number(precio).toFixed(2)} MXN`;
+}
+
 function obtenerCatalogoLocal() {
     if (!localStorage.getItem(STORAGE_KEY)) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(catalogo));
@@ -10,73 +32,74 @@ function obtenerCatalogoLocal() {
     return JSON.parse(localStorage.getItem(STORAGE_KEY));
 }
 
-// Generar las cards de Bootstrap en el div #Products
 function renderizarProductos() {
     const contenedor = document.getElementById("Products");
     if (!contenedor) return;
 
     const productos = obtenerCatalogoLocal();
-    contenedor.innerHTML = ""; // Limpiar contenido previo
+    contenedor.innerHTML = "";
 
     productos.forEach((producto) => {
-        // Manejar si material es string o array (ej. Chamarra)
-        const textoMaterial = Array.isArray(producto.material) ?
-            producto.material.join(" / ") :
-            producto.material;
+        const coloresUnicos = [...new Set(producto.variantes.map((v) => v.color))];
+        const precioInicial = producto.variantes.length > 0 ? producto.variantes[0].precio : 0;
+        const corteTexto = formatearCorte(producto.genero);
 
-        // Generar opciones para el selector de variantes (Color y Material si aplica)
-        const opcionesVariantes = producto.variantes
-            .map((variante, index) => {
-                const etiqueta = variante.material ?
-                    `${variante.color} (${variante.material})` :
-                    variante.color;
-                return `<option value="${index}" data-precio="${variante.precio}">${etiqueta} - $${variante.precio}</option>`;
+        const puntosColorHTML = coloresUnicos
+            .map((color) => {
+                const hex = COLORES_HEX[color] || "#888888";
+                return `
+                    <span
+                        class="pure-product-card__swatch"
+                        style="background-color: ${hex};"
+                        title="${color}"
+                        aria-hidden="true"
+                    ></span>
+                `;
             })
             .join("");
 
-        // Estructura de Card Bootstrap 5 (Grid responsivo)
         const col = document.createElement("div");
-        col.className = "col-12 col-sm-6 col-md-4 col-lg-3 mb-4";
+        col.className = "col";
 
         col.innerHTML = `
-            <div class="card h-100 shadow-sm" data-id="${producto.id}">
-                <img src="${producto.img}"
-                     class="card-img-top object-fit-cover" 
-                     alt="${producto.tipoPrenda} ${producto.modelo}">
-                
-                <div class="card-body d-flex flex-column">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="badge bg-secondary">${producto.genero}</span>
-                        <small class="text-muted">${producto.tipoPrenda}</small>
+            <a href="${DETALLE_URL}?id=${encodeURIComponent(producto.id)}" 
+               class="pure-product-card-link text-decoration-none d-block h-100"
+               data-id="${producto.id}">
+                <article class="pure-product-card h-100">
+                    <div class="pure-product-card__img-wrapper">
+                        <img
+                            class="pure-product-card__img"
+                            src="${producto.img}"
+                            alt="${producto.tipoPrenda} ${producto.modelo}"
+                            loading="lazy"
+                        />
                     </div>
-
-                    <h5 class="card-title mb-1">${producto.modelo}</h5>
-                    <p class="card-text text-muted small mb-3">Material: ${textoMaterial}</p>
-
-                    <!-- Selectores de variante y talla -->
-                    <div class="mb-2">
-                        <label class="form-label small mb-1 fw-semibold">Color / Variante:</label>
-                        <select class="form-select form-select-sm select-variante">
-                            ${opcionesVariantes}
-                        </select>
+                    <div class="pure-product-card__body">
+                        <p class="pure-product-card__meta">
+                            ${corteTexto} · ${producto.tipoPrenda}
+                        </p>
+                        <h3 class="pure-product-card__title">
+                            ${producto.tipoPrenda} ${producto.modelo}
+                        </h3>
+                        <p class="pure-product-card__price">
+                            ${formatearPrecio(precioInicial)}
+                        </p>
+                        <div class="pure-product-card__colors" aria-label="Colores disponibles">
+                            ${puntosColorHTML}
+                        </div>
                     </div>
-                </div>
-            </div>
+                </article>
+            </a>
         `;
 
-        // Evento para actualizar el precio visualmente al cambiar de color/material
-        const selectVariante = col.querySelector(".select-variante");
-        const precioDisplay = col.querySelector(".precio-display");
 
-        selectVariante.addEventListener("change", (e) => {
-            const opcionSeleccionada = e.target.selectedOptions[0];
-            const nuevoPrecio = opcionSeleccionada.dataset.precio;
-            precioDisplay.textContent = `$${nuevoPrecio}`;
+        const linkCard = col.querySelector(".pure-product-card-link");
+        linkCard.addEventListener("click", () => {
+            localStorage.setItem(SELECTED_PRODUCT_KEY, JSON.stringify(producto));
         });
 
         contenedor.appendChild(col);
     });
 }
 
-// Ejecutar cuando el DOM esté listo
 document.addEventListener("DOMContentLoaded", renderizarProductos);
