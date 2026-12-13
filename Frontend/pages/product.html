@@ -66,7 +66,7 @@
             <button class="btn btn-outline-dark btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#filtrosCollapse" aria-expanded="false" aria-controls="filtrosCollapse">
           ☰ Filtros
         </button>
-            <span class="small">12 productos</span>
+            <span class="small" id="number_products"></span>
         </div>
 
         <!-- Layout principal: Filtros + Cuadrícula de productos -->
@@ -191,35 +191,6 @@
                             </div>
                         </div>
 
-                        <!-- Material -->
-                        <div class="material mb-3">
-                            <h6 class="fw-semibold small text-uppercase mb-2">Material</h6>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="matTodos" />
-                                <label class="form-check-label small" for="matTodos">
-                    Todos los materiales
-                  </label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="matPolAlg" />
-                                <label class="form-check-label small" for="matPolAlg">
-                    Poliéster / Algodón
-                  </label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="matMicrofibra" />
-                                <label class="form-check-label small" for="matMicrofibra">
-                    Microfibra
-                  </label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" id="matNeopreno" />
-                                <label class="form-check-label small" for="matNeopreno">
-                    Neopreno
-                  </label>
-                            </div>
-                        </div>
-
                         <button class="btn btn-outline-dark btn-sm w-100 marginb" type="reset">
                 Restablecer Filtros
               </button>
@@ -243,7 +214,7 @@
                     <hr class="my-4" />
 
                     <div class="small text-muted-custom">
-                        <p class="mb-1">Mostrando 12 de 12</p>
+                        <p class="mb-1">Mostrando 28 de 28</p>
                         <p class="mb-0">
                             Todos los precios están expresados en MXN. Fotografías ilustrativas. Disponibilidad y materiales sujetos a disponibilidad.
                         </p>
@@ -273,6 +244,7 @@
     <!-- Javascript -->
     <script type="module" src="../js/product.js"></script>
     <script type="module" src="../js/main.js"></script>
+    <script type="module" src="../js/catalog.js"></script>
 
     <!-- JS Bootstrap -->
     <script

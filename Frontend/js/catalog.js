@@ -5,7 +5,7 @@ export const catalogo = [
         genero: "Hombre",
         tipoPrenda: "Filipina",
         modelo: "Ares",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Ares_Hombre.PNG",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -19,7 +19,7 @@ export const catalogo = [
         genero: "Hombre",
         tipoPrenda: "Filipina",
         modelo: "Evan",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Evan_Hombre.PNG",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -33,7 +33,7 @@ export const catalogo = [
         genero: "Hombre",
         tipoPrenda: "Filipina",
         modelo: "Impala",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Impala_Hombre.PNG",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -47,7 +47,7 @@ export const catalogo = [
         genero: "Hombre",
         tipoPrenda: "Pantalones",
         modelo: "Ares",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Pantalon_Ares_Hombre.PNG",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -61,7 +61,7 @@ export const catalogo = [
         genero: "Hombre",
         tipoPrenda: "Pantalones",
         modelo: "Evan",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Pantalon_Evan_Hombre.PNG",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -75,7 +75,7 @@ export const catalogo = [
         genero: "Hombre",
         tipoPrenda: "Prendas de abrigo",
         modelo: "Saco",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Saco_Hombre.jpeg",
         material: "Sarga stretch",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [{ color: "Blanco", precio: 600 }],
@@ -85,7 +85,7 @@ export const catalogo = [
         genero: "Hombre",
         tipoPrenda: "Prendas de abrigo",
         modelo: "Chamarra",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Chamarra_Hombre.jpeg",
         material: ["Microfibra", "Neopreno"],
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -103,7 +103,7 @@ export const catalogo = [
         genero: "Hombre",
         tipoPrenda: "Prendas de abrigo",
         modelo: "Cubre polvos",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Cubrepolvos_Hombre.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -120,7 +120,7 @@ export const catalogo = [
         genero: "Hombre",
         tipoPrenda: "Prendas de abrigo",
         modelo: "Chaleco",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Chaleco_Hombre.jpeg",
         material: "Microfibra",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [{ color: "Verde botella", precio: 400 }],
@@ -132,7 +132,7 @@ export const catalogo = [
         genero: "Mujer",
         tipoPrenda: "Filipina",
         modelo: "Ares",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Ares_Mujer.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -146,7 +146,7 @@ export const catalogo = [
         genero: "Mujer",
         tipoPrenda: "Filipina",
         modelo: "Aura",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Aura_Mujer.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -160,7 +160,7 @@ export const catalogo = [
         genero: "Mujer",
         tipoPrenda: "Filipina",
         modelo: "Atenea",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Atenea_Mujer.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -174,7 +174,7 @@ export const catalogo = [
         genero: "Mujer",
         tipoPrenda: "Filipina",
         modelo: "Karen",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Karen_Mujer.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -188,7 +188,7 @@ export const catalogo = [
         genero: "Mujer",
         tipoPrenda: "Filipina",
         modelo: "Lúa",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Lua_Mujer.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -202,7 +202,7 @@ export const catalogo = [
         genero: "Mujer",
         tipoPrenda: "Filipina",
         modelo: "Camila",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Camila_Mujer.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -216,7 +216,7 @@ export const catalogo = [
         genero: "Mujer",
         tipoPrenda: "Filipina",
         modelo: "Margarita",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Margarita_Mujer.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -230,7 +230,7 @@ export const catalogo = [
         genero: "Mujer",
         tipoPrenda: "Filipina",
         modelo: "Magdalena",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Magdalena_Mujer.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -244,7 +244,7 @@ export const catalogo = [
         genero: "Mujer",
         tipoPrenda: "Pantalones",
         modelo: "Lúa",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Pantalon_Lua_Mujer.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -258,7 +258,7 @@ export const catalogo = [
         genero: "Mujer",
         tipoPrenda: "Pantalones",
         modelo: "Delia",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Pantalon_Delia_Mujer.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -272,7 +272,7 @@ export const catalogo = [
         genero: "Mujer",
         tipoPrenda: "Prendas de abrigo",
         modelo: "Saco",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Saco_Mujer.PNG",
         material: "Sarga stretch",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [{ color: "Blanco", precio: 600 }],
@@ -282,7 +282,7 @@ export const catalogo = [
         genero: "Mujer",
         tipoPrenda: "Prendas de abrigo",
         modelo: "Chamarra",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Chamarra_Mujer.PNG",
         material: ["Microfibra", "Neopreno"],
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -300,7 +300,7 @@ export const catalogo = [
         genero: "Mujer",
         tipoPrenda: "Prendas de abrigo",
         modelo: "Cubre polvos",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Cubrepolvos_Mujer.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -317,7 +317,7 @@ export const catalogo = [
         genero: "Mujer",
         tipoPrenda: "Prendas de abrigo",
         modelo: "Chaleco",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Chaleco_Mujer.jpeg",
         material: "Microfibra",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [{ color: "Verde botella", precio: 400 }],
@@ -329,7 +329,7 @@ export const catalogo = [
         genero: "Maternidad",
         tipoPrenda: "Filipina",
         modelo: "Aria",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Aria_Maternidad.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -343,7 +343,7 @@ export const catalogo = [
         genero: "Maternidad",
         tipoPrenda: "Filipina",
         modelo: "Aura",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Aura_Maternidad.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -357,7 +357,7 @@ export const catalogo = [
         genero: "Maternidad",
         tipoPrenda: "Filipina",
         modelo: "Atenea",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Atenea_Maternidad.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -371,7 +371,7 @@ export const catalogo = [
         genero: "Maternidad",
         tipoPrenda: "Pantalones",
         modelo: "Lúa",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Lua_Maternidad.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [
@@ -385,7 +385,7 @@ export const catalogo = [
         genero: "Maternidad",
         tipoPrenda: "Pantalones",
         modelo: "Delia",
-        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQTQlbgrlFGSCwQuCsWJaxsXr3p3OupH7cxYWahnQiMzg&s=10",
+        img: "../assets/images/Product/Filipina_Delia_Maternidad.jpeg",
         material: "Tela anti-fluidos",
         tallas: ["XS", "S", "M", "L", "XL"],
         variantes: [

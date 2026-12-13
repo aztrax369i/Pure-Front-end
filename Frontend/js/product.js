@@ -39,6 +39,9 @@ function renderizarProductos() {
     const productos = obtenerCatalogoLocal();
     contenedor.innerHTML = "";
 
+    const number_products = document.getElementById("number_products");
+    number_products.textContent = `${catalogo.length} productos`;
+
     productos.forEach((producto) => {
         const coloresUnicos = [...new Set(producto.variantes.map((v) => v.color))];
         const precioInicial =
@@ -80,7 +83,7 @@ function renderizarProductos() {
                             ${corteTexto} · ${producto.tipoPrenda}
                         </p>
                         <h3 class="pure-product-card__title">
-                            ${producto.tipoPrenda} ${producto.modelo}
+                            ${producto.modelo}
                         </h3>
                         <p class="pure-product-card__price">
                             ${formatearPrecio(precioInicial)}
