@@ -1,7 +1,3 @@
--- ==========================================================
--- BASE DE DATOS: PURE E-COMMERCE
--- Motor: MySQL 8+
--- ==========================================================
 
 CREATE DATABASE IF NOT EXISTS pure_db
 CHARACTER SET utf8mb4
@@ -9,9 +5,7 @@ COLLATE utf8mb4_unicode_ci;
 
 USE pure_db;
 
--- ==========================================================
 -- 1. SEGURIDAD Y USUARIOS
--- ==========================================================
 
 CREATE TABLE roles (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -33,9 +27,7 @@ CREATE TABLE usuarios (
     CONSTRAINT fk_usuarios_rol FOREIGN KEY (rol_id) REFERENCES roles(id)
 ) ENGINE=InnoDB;
 
--- ==========================================================
 -- 2. CATÁLOGOS DE PRODUCTOS
--- ==========================================================
 
 CREATE TABLE genero (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -70,9 +62,7 @@ CREATE TABLE sizes (
     nombre VARCHAR(20) NOT NULL UNIQUE -- Ej: XS, S, M, L, XL, XXL
 ) ENGINE=InnoDB;
 
--- ==========================================================
 -- 3. PRODUCTOS
--- ==========================================================
 
 CREATE TABLE productos (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -98,9 +88,7 @@ CREATE TABLE productos (
     CONSTRAINT fk_productos_size FOREIGN KEY (size_id) REFERENCES sizes(id)
 ) ENGINE=InnoDB;
 
--- ==========================================================
 -- 4. CARRITO, PEDIDOS, PAGOS Y COMPRAS
--- ==========================================================
 
 CREATE TABLE carrito (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
