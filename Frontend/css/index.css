@@ -1,0 +1,278 @@
+body{overflow-x: clip;
+}
+
+/* seccion 1 */
+.index-uno{
+    background: #e8e7e3;
+    padding: 0;
+}
+
+.index-uno h4{
+    color: #B0000B;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.index-uno h1{
+    color: #2E313D;
+    font-size: 94px;
+    letter-spacing: -2px;
+    font-family: "Cormorant Garamond";
+    line-height: 0.9;
+}
+
+.index-uno p{
+    color: #2E313D;
+    font-size: 15px;
+}
+
+.index-uno button{
+    color: #E8E7E3;
+    font-weight: bold;
+    font-size: 11px;
+    background-color: #B0000B;
+    padding: 10px 20px;
+    width: 162px;
+    border: 1px solid #B0000B;
+    transition: all 0.3s ease;
+}
+
+.index-uno button:hover{
+    color: #B0000B;
+    background-color: #E8E7E3;
+    transform: translateY(-5px);
+    box-shadow: 0px 10px 25px 0px rgba(0, 0, 0, 0.3);
+}
+
+.index-uno h5{
+    color: #B0000B;
+    font-size: 11px;
+    margin-right: 10px;
+}
+
+.index-uno h6{
+     color: #2E313D;
+      font-size: 11px;
+}
+
+/*Seccion 2*/
+.index-dos{
+    background: #B0000B;
+}
+
+.index-dos h7{
+    color: #d9ac73;
+    font-size: 10px;
+}
+
+.index-dos h3{
+    color: #E8E7E3;
+    font-size: 40px;
+    font-family: "Cormorant Garamond";
+}
+
+.index-tres{
+    background: #e8e7e3;
+}
+
+.index-tres-uno h6,
+.index-tres-dos h6{
+    font-size: 10px;
+    color: #B0000B;
+    letter-spacing: 2px;
+    font-weight: 600; 
+}
+
+.index-tres-uno h2,
+.index-tres-dos h2{
+    font-size: 54px;
+    color: #2E313D;
+    font-family: "Cormorant Garamond";
+}
+
+.index-tres-uno h3{
+    font-size: 42px;
+    color: #2E313D;
+    font-family: "Cormorant Garamond";
+}
+
+.index-tres-uno a{
+  color: #B0000B;
+  font-size: 12px;
+  
+}
+
+.index-tres-uno p{
+    color: #2E313D;
+    font-size: 12px;
+}
+
+.index-tres-uno h5{
+    color: #B0000B;
+    font-size: 10;
+}
+
+.index-tres-dos h4{
+    color: #2E313D;
+    font-size: 9px;
+}
+
+.index-tres-dos h3{
+    color: #2E313D; 
+    font-size: 14px;  
+}
+
+.index-tres-dos p{
+    color: #2E313D;
+    font-size: 12px;
+}
+
+/*Seccion 3*/
+.index-cuatro{
+    background: #2E313D;
+}
+
+.index-cuatro h2{
+    color: #E8E7E3;
+    font-size: 64px;
+    font-family: "Cormorant Garamond";
+}
+
+.index-cuatro h5{
+    color:#d9ac73;
+    font-size: 10px; 
+    font-weight: 600;
+}
+
+.index-cuatro p{
+    color: #E8E7E3;
+    font-size: 13px;
+}
+
+.index-cuatro h6{
+    color: #E8E7E3;
+    font-size: 10px;
+}
+
+.index-cinco{
+    background: #e8e7e3;
+}
+
+.index-cinco img{
+    width: 100%;
+}
+
+.index-cinco h5{
+    color: #B0000B;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.index-cinco h2{
+    color: #2E313D;
+    font-size: 54px;
+    font-family: "Cormorant Garamond";
+}
+
+.index-cinco h3{
+    color: #2E313D;
+    font-size: 34px;
+    font-family: "Cormorant Garamond";
+}
+
+.index-cinco h6{
+    color: #2E313D;
+    font-size: 12px;
+}
+
+.index-seis{
+    background: #d9ac73;
+    
+}
+
+.index-seis h5{
+    color: #2E313D;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.index-seis h2{
+    color: #2E313D;
+    font-size: 50px;
+    font-family: "Cormorant Garamond";
+}
+
+.index-seis p{
+    color: #2E313D;
+    font-size: 13px;
+}
+
+/*Seccion 4*/
+.index-siete{
+    background-color: #e8e7e3;
+}
+
+.index-siete img{
+    width: 100%;
+}
+
+.index-siete h5{
+    color: #B0000B;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.index-siete h2{
+    color: #2E313D;
+    font-size: 64px;
+    font-family: "Cormorant Garamond";
+}
+
+.index-siete p{
+    color: #2E313D;
+    font-size: 13px;
+}
+
+.btn-pure{
+    background: #E8E7E3;
+    color: #2E313D;
+    font-size: 11px;
+    font-weight: 600;
+    align-self: flex-start;
+    width: fit-content;
+    border:1px solid #2E313D;
+    padding: 10px 20px;
+}
+
+.btn-productos{
+    color: #E8E7E3;
+    font-weight: bold;
+    font-size: 11px;
+    background-color: #B0000B;
+    padding: 10px 20px;
+    width: 162px;
+    border: 1px solid #B0000B;
+}
+
+@media(max-width:1024px){ /* tablet */
+
+    .index-uno h1{
+        font-size: 50px;
+    }
+}
+
+@media(max-width:768px){   /* movil */
+    .index-uno h1{
+        font-size: 35px;
+    }
+
+    .index-tres-uno img, 
+    .index-tres-dos img{
+        width: 280px;
+        height: 300px;
+    }
+}
+
+
+

@@ -9,11 +9,16 @@
         <link rel="stylesheet" href="css/style.css">
         <link rel="stylesheet" href="css/navbar.css">
         <link rel="stylesheet" href="css/footer.css">
+        <link rel="stylesheet" href="css/index.css">
 
         <!-- Font -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
 
         <!-- CSS Bootstrap -->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" 
@@ -24,10 +29,166 @@
     </head>
     <body>
         <!-- Navbar -->
-        <header id="navbar"></header>
+        <header class="sticky-top shadow-sm" id="navbar"></header>
     
         <!-- Main -->
-        <main></main>
+        <main>
+            <section class="index-uno row ps-5 g-0">
+                <div class="col-6 d-flex flex-column justify-content-center pe-4 gap-5">
+                    <h4>PURE / UNIFORMES PROFESIONALES</h4>
+                    <h1>La forma de hacerlo bien.</h1>
+                    <p>Uniformes que acompañan tu vocación. Líneas precisas, una presencia impecable y espacio para moverte.</p>
+                    <button>Ver productos</button>
+                </div>
+                <div class="col-6">
+                    <img class="img-fluid" src="./assets/images/index/la-forma-de-hacerlo-bien.png" alt="Imagen de profesionales utilizando uniformes PURE">
+                </div>
+                <div class="row py-3 d-flex justify-content-between px-0">
+                    <div class="col-4 d-flex">
+                        <h5>01</h5>
+                        <h6>Diseño con propósito</h6>
+                    </div>
+                    <div class="col-4 d-flex">
+                        <h5>02</h5>
+                        <h6>Cortes que acompañan</h6>
+                    </div>
+                    <div class="col-4 d-flex">
+                        <h5>03</h5>
+                        <h6>Una imagen profesional</h6>
+                    </div>
+                </div>
+            </section>
+
+            <div class="index-dos py-4 px-5">
+                <h7>PURE</h7>
+                <h3>Tu próxima jornada empieza aquí.</h3>
+            </div>
+            
+            <section class="index-tres p-5">
+                <div class="index-tres-uno row">
+                    <h6>01 / ENCUENTRA TU CORTE</h6>
+                    <h2>Una profesión. Tu estilo.</h2>
+                    <a class="d-flex ms-auto" href="./productos">Ver todos los productos ↗</a> <!--revisar si es un botton o lleva a una pagina-->
+                    <div class="col-12 col-md-4">
+                        <img src="./assets/images/index/corte-masculino.png" alt="Imagen de uniforme masculino">
+                        <h3>Corte masculino</h3>
+                        <p>Filipinas, pantalones y sastrería profesional.</p>
+                        <h5>ARES · EVAN · IMPALA · IPN</h5>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <img src="./assets/images/index/corte-femenil.png" alt="Imagen de uniforme femenil">
+                        <h3>Corte femenil</h3>
+                        <p>Filipinas, pantalones y sastrería profesional.</p>
+                        <h5>LUCI · MARGARITA · ARIEL · AUREA</h5>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <img src="./assets/images/index/corte-materno.png" alt="Imagen de uniforme corte materno">
+                        <h3>Corte materno</h3>
+                        <p>Filipinas y pantalones</p>
+                        <h5>MICROFIBRA · NEOPRENO</h5>
+                    </div>
+                </div>
+
+                <div class="index-tres-dos row mt-5">
+                    <h6>02 / LA SELECCIÓN PURE</h6>
+                    <h2>Esenciales de tu jornada.</h2>
+                    <div class="col-12 col-md-4">
+                        <img src="./assets/images/index/filipina-ares.png" alt="Imagen filipina ares corte masculino">
+                        <h4>Corte masculino · Filipinas</h4>
+                        <h3>Filipina Ares</h3>
+                        <p>$550</p> 
+                        <div>
+                            <input checked name="corte-masculino" type="radio">
+                            <input name="corte-masculino" type="radio">
+                            <input name="corte-masculino" type="radio">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <img src="./assets/images/index/filipina-luci.png" alt="Imagen filipina luci corte femenil">
+                        <h4>Corte femenil · Filipinas</h4>
+                        <h3>Filipina Luci</h3>
+                        <p>$450</p>
+                        <div>
+                            <input name="corte-femenino" type="radio">
+                            <input name="corte-femenino" type="radio">
+                            <input name="corte-femenino" type="radio">
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <img src="./assets/images/index/filipina-materno-luci.png" alt="Imagen filipina luci corte materno">
+                        <h4>Corte materno · Filipinas</h4>
+                        <h3>Filipina Luci Materno</h3>
+                        <p>$500</p>
+                        <div>
+                            <input name="corte-materno" type="radio">
+                            <input name="corte-materno" type="radio">
+                            <input name="corte-materno" type="radio">
+                        </div>
+                    </div>
+                </div>
+                <p>Precios ilustrativos en MXN. Precios y productos sujetos a disponibilidad.</p>
+            </section>
+
+            <section class="conteiner-fluid p-0">
+                <div class="index-cuatro row g-0 aling-items-stretch">
+                        <div class="col-12 col-lg-6">
+                            <img src="./assets/images/index/03-el-ajuste-lo-cambia-todo.png" alt="Imagen ajustando un uniforme">
+                        </div>
+                        <div class="col-12 col-lg-6 d-flex flex-column justify-content-center p-5 aling-items-center">
+                            <h5>03 / EL AJUSTE LO CAMBIA TODO</h5>
+                            <h2>La diferencia está en el corte.</h2>
+                            <p>Hombros definidos, proporciones equilibradas y libertad de movimiento. Explora el ajuste de sastrería que mejor acompaña tu manera de trabajar.</p>
+                            <h6>Consulta medidas y opciones de ajuste antes de elegir tu talla.</h6>
+                        </div>
+                </div>
+
+                <div class="index-cinco row px-5 py-5">
+                    <h5>04 / POR VOCACIÓN</h5>
+                    <h2>Tu entorno. Nuestra inspiración.</h2>
+                    <div class="col-12 col-lg-6 d-flex flex-column mr-2">
+                        <img src="./assets/images/index/04-por-vocacion-masculino.png" alt="Imagen uniforme masculino">
+                        <h3>Médico</h3>
+                        <h6>Precisión y presencia en cada consulta.</h6>
+                    </div>
+                    <div class="col-12 col-lg-6 d-flex flex-column ml-2">
+                        <img src="./assets/images/index/04-por-vocacion-femenino.png" alt="Imagen uniforme corte-femenino">
+                        <h3>Sanitario</h3>
+                        <h6>Líneas sencillas para el cuidado diario.</h6>
+                    </div>
+                </div>   
+            </section>
+
+            <div class="index-seis row g-0 aling-items-center px-5 py-5">
+                <div class="col-12 col-lg-7">
+                    <h5>05 / EL LENGUAJE DEL TEJIDO</h5>
+                    <h2>Se ve bien. Se siente tuyo.</h2>
+                </div>
+                <div class="col-12 col-lg-5">
+                    <p class="mb-0">La elección empieza por la textura. Revisa composición, corte y cuidados en cada ficha para encontrar tu uniforme.</p> 
+
+                </div>
+            </div>
+
+            <section class="index-siete conteiner-fluid p-5 px-0">
+                <div class="row g-0 aling-items-center px-5 py-5">
+                    <div class="col-12 col-lg-6 d-flex flex-column justify-content-center pe-lg-5 lh-lg">
+                        <h5>06 / DETRÁS DE PURE</h5>
+                        <h2>Vestir una vocación.</h2>
+                        <p>PURE propone una mirada contemporánea al uniforme profesional: una imagen sobria, coherente y atenta a los detalles.</p>
+                        <button class="btn-pure">Conoce PURE</button>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                        <img src="./assets/images/index/06-profesionales-con-uniforme.png" alt="Imagen de profesionales con uniforme">
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <h2>Dale forma a tu día.</h2>
+                    <p>Empieza por el uniforme. Elige el corte, el color y los detalles que hablan de ti.</p>
+                    <button class="btn-productos">Ver productos</button>
+                </div>
+            </section>
+        </main>
 
         <!-- Footer -->
         <footer id="footer"></footer>
