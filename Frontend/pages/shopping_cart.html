@@ -1,408 +1,153 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <!-- CSS -->
-    <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/navbar.css" />
-    <link rel="stylesheet" href="../css/footer.css" />
+
+    <title>Mi carrito | PURE</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+    <link rel="stylesheet" href="../css/footer.css">
+    <link rel="stylesheet" href="../css/shopping_cart.css">
     <link rel="stylesheet" href="../css/about.css">
 
-        <!-- Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- CSS Bootstrap -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-      crossorigin="anonymous"
-    />
-
-    <title>Detalle Producto</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
+
 <body>
-        <!-- Navbar -->
+
     <header id="navbar"></header>
 
-    <div class="container-fluid">
-        <section id="detallesProductos">
-            <div class="row">
-              <div class="col">
-                    <img src="../assets/images/shopping/task1.png" alt="Imagen de Referencia de Producto">
-                    <br><br>
-                        <div class="row">
-                            <div class="col-6">
-                                <img src="../assets/images/shopping/task1-2.png" alt="Imagen de Referencia de Producto" class="miniatures">
-                            </div>
-                            <div class="col-6">
-                                <img src="../assets/images/shopping/task2-2.png" alt="Imagen de Referencia de Producto" class="miniatures">
-                            </div>
-                            
-                        </div>
+    <main class="container cart-page">
+
+        <nav class="breadcrumb-pure">
+            <a href="../pages/products.html">Productos</a>
+            <span>/</span>
+            <span>Mi carrito</span>
+        </nav>
+
+        <section class="cart-heading">
+
+            <div>
+                <p class="eyebrow">TU SELECCIÓN</p>
+                <h1>A un paso de tu Jornada.</h1>
+            </div>
+
+
+
+        </section>
+
+        <div class="row">
+            <div class="col"><p class="eyebrow">01/Carrito</p></div>
+            <div class="col"><p class="eyebrow">02/Datos</p></div>
+            <div class="col"><p class="eyebrow">03/Confirmación</p></div>
+        </div>
+
+        <br>
+
+        <div id="cart-content" class="cart-layout">
+
+            <!-- Productos agregados -->
+            <section class="cart-items-section">
+
+                <div class="cart-items-heading">
+                    <h2>Productos</h2>
+                    <span id="cart-item-count">0 artículos</span>
+                </div>
+
+                <div id="cart-items" class="cart-items">
+                    <!-- JavaScript construye aquí los productos -->
+                </div>
+
+            </section>
+
+            <!-- Resumen de compra -->
+            <aside class="cart-summary">
+
+                <h2>Resumen</h2>
+
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <strong id="cart-subtotal">$0.00</strong>
+                </div>
+
+                <div class="summary-line">
+                    <span>Envío</span>
+                    <span>Por calcular</span>
+                </div>
+
+                <hr>
+
+                <div class="summary-line summary-total">
+                    <span>Total de productos</span>
+                    <strong id="cart-total">$0.00</strong>
+                </div>
+
+                <p class="summary-note">
+                    Importes en MXN. El costo de envío se calculará
+                    en el siguiente paso.
+                </p>
+
+                <button type="button" class="checkout-button" disabled>
+                    Continuar con la compra
+                </button>
+
+                <button type="button" id="clear-cart" class="clear-cart-button">
+                    Vaciar carrito
+                </button>
+
+            </aside>
+
+        </div>
+
+        <!-- Mensaje cuando no existen productos -->
+        <section id="empty-cart" class="empty-cart" hidden>
+
+            <div class="empty-cart-icon">□</div>
+
+            <h2>Tu carrito está vacío</h2>
+
+            <p>
+                Cuando agregues un producto, aparecerá aquí
+                con las características que elegiste.
+            </p>
+
+            <a href="purchase_detail.html" class="back-to-products">
+                Ver producto
+            </a>
+
+              
+
+        </section>
+
+        <section>
+            <a href="products.html" class="continue-shopping">
+                <p class="eyebrow">← Seguir explorando productos</p>
+            </a>
+        </section>
+
+                <div class="row">
+                  <div class="col-md-12 card cardOne">
+                      <h2>
+                           Elegir también es preguntar. 
+                      </h2>
+                      <p>
+                        Te orientamos sobre cortes, tallas y materiales antes de tu elección.
+                      </p>
+                      <br>
+                  </div>
               </div>
 
-              <div class="col ">
+    </main>
 
-                <h5 class="spanRed">CORTE MASCULINO / FILIPINAS</h5>
-                <h1 class="spanBlack">Filipina Ares</h1>
-                <h3><span>$550.00</span> MXN</h3>
-                <p>Precio en MXN. Impuestos ya incluidos.</p>
-                <hr>
-                <p>Un esencial de líneas limpias. Cuello en V, manga corta y bolsillos frontales para una silueta profesional que acompaña cada movimiento.</p>
-                
-                
-                <div>
-                    <p><strong>Color: <span>Azul petróleo</span> </strong></p>
-
-
-                            <input type="radio" class="btn-check" name="color" id="color1" autocomplete="off">
-                            <label class="btn btn-outline-dark rounded-0 d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" for="color1">
-                                <span class="rounded-circle border" style="width: 15px; height: 15px; background-color: #ffffff;"></span>
-                                
-                            </label>                            
-                            
-                            <input type="radio" class="btn-check" name="color" id="color2" autocomplete="off">
-                            <label class="btn btn-outline-dark rounded-0 d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" for="color2">
-                                <span class="rounded-circle border" style="width: 15px; height: 15px; background-color: #000000;"></span>
-                            </label>
-
-                            <input type="radio" class="btn-check" name="color" id="color3" autocomplete="off">
-                            <label class="btn btn-outline-dark rounded-0 d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" for="color3">
-                                <span class="rounded-circle border" style="width: 15px; height: 15px; background-color: #004358;"></span>
-                            </label>
-
-
-                    
-                </div>
-                <br>
-                
-                <div>
-                    
-                    <div class="row">
-                        <div class="col">
-                            <p><strong>Talla: <span>M</span></strong></p>
-                            
-
-                            <input type="radio" class="btn-check" name="size" id="sizeXS" autocomplete="off">
-                            <label class="btn btn-outline-dark rounded-0 d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" for="sizeXS">XS</label>
-
-
-                            <input type="radio" class="btn-check" name="size" id="sizeS" autocomplete="off">
-                            <label class="btn btn-outline-dark rounded-0 d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" for="sizeS">S</label>
-
-
-                            <input type="radio" class="btn-check" name="size" id="sizeM" autocomplete="off">
-                            <label class="btn btn-outline-dark rounded-0 d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" for="sizeM">M</label>
-
-
-                            <input type="radio" class="btn-check" name="size" id="sizeL" autocomplete="off">
-                            <label class="btn btn-outline-dark rounded-0 d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" for="sizeL">L</label>
-
-
-                            <input type="radio" class="btn-check" name="size" id="sizeXL" autocomplete="off">
-                            <label class="btn btn-outline-dark rounded-0 d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" for="sizeXL">XL</label>
-
-
-                            <input type="radio" class="btn-check" name="size" id="sizeXXL" autocomplete="off">
-                            <label class="btn btn-outline-dark rounded-0 d-inline-flex align-items-center justify-content-center" style="width: 40px; height: 40px;" for="sizeXXL">XXL</label>
-
-                        
-                    </div>
-
-                        <div class="col">
-                            <p class="spanRed">Guía de tallas ↗</p>
-                        </div>
-   
-
-                    <div class="row">
-                        <div>
-                            <br>
-                        <p><strong>Material</strong></p>
-                        
-                        <p>65% poliéster / 35% algodón</p>
-                        </div>
-
-                        <div>
-                                <p>Disponible</p>
-                        </div>
-                
-                    <div class="row">
-                        <div class="col">
-                            <div class="input-group" style="max-width: 150px;">
-                            <button class="btn btn-outline-secondary" type="button" id="btn-dec">-</button>
-                            <input type="number" class="form-control text-center" id="cantidad" value="0" min="0" max="99" style="background-color: transparent; border: 0.7px solid">
-                            <button class="btn btn-outline-secondary" type="button" id="btn-inc">+</button>
-                            </div>
-
-                        </div>
-
-                        <div class="col">
-                            <button class="btn btn-danger" type="button">Agregar al carrito
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-bag-check" viewBox="0 0 16 16">
-                                <path fill-rule="evenodd" d="M10.854 8.146a.5.5 0 0 1 0 .708l-3 3a.5.5 0 0 1-.708 0l-1.5-1.5a.5.5 0 0 1 .708-.708L7.5 10.793l2.646-2.647a.5.5 0 0 1 .708 0"/>
-                                <path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1m3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4zM2 5h12v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/>
-                                </svg>
-                            </button>
-                            <br>
-                            
-                        </div>
-
-                        
-                        <div class="row">
-                            <div>
-                            <br>
-                            <hr>
-                            </div>
-
-                            <p><strong>✓</strong>Corte recto · Cuello en V</p>
-                            <p><strong>✓</strong>Manga corta · Bolsillos frontales</p>
-                            <p><strong>✓</strong>Tallas XS a XXL</p>
-                        </div>
-
-                    </div>
-                </div>
-                
-            </div>
-        </div>
-    </div>
-
-</section>
-
-<section>
-    <div class="row">
-        <div class="col">
-            <h5 class="spanRed">EN EL DETALLE</h5>
-            <h2>Pensada para tu ritmo.</h2>
-            <p>Corte recto, costuras discretas y dos bolsillos inferiores. Combínala con el Pantalón Ares en azul petróleo para una imagen coordinada.</p>
-            <hr>
-            <p><strong>Cuidado de la prenda</strong></p>
-            <p>Consulta la etiqueta antes del primer lavado. La temperatura y el método de planchado se confirmarán con la composición definitiva.</p>
-
-            
-        </div>
-            <div class="col">
-            <h2>Encuentra tu medida.</h2>
-            <p>Medidas corporales orientativas en cm · Tabla de ejemplo.</p>
-           <div class="row">
-                <div class="col">
-                    <p>Talla</p>
-                </div>
-           
-                    <div class="col">
-                        <p>Pecho</p>
-                    </div>
-            
-
-                <div class="col">
-                    <p>Cintura</p>
-                </div>
-                <hr>
-           </div>
-           <div class="row">
-                <div class="col">
-                    <p>XS <span></span></p>
-                </div>
-           
-                    <div class="col">
-                        <p>87-91</p>
-                    </div>
-            
-
-                <div class="col">
-                    <p>71-75</p>
-                </div>
-                <hr>
-           </div>
-           <div class="row">
-                <div class="col">
-                    <p>S <span></span></p>
-                </div>
-           
-                    <div class="col">
-                        <p>92-96</p>
-                    </div>
-            
-
-                <div class="col">
-                    <p>76-80</p>
-                </div>
-                <hr>
-           </div>
-            <div class="row cardOne">
-                <div class="col ">
-                    <p>M <span>  · seleccionada</span></p>
-                </div>
-           
-                    <div class="col">
-                        <p>92-96</p>
-                    </div>
-            
-
-                <div class="col">
-                    <p>76-80</p>
-                </div>
-                <hr>
-           </div>
-
-                       <div class="row">
-                <div class="col">
-                    <p>L <span></span></p>
-                </div>
-           
-                    <div class="col">
-                        <p>102–106</p>
-                    </div>
-            
-
-                <div class="col">
-                    <p>86–90</p>
-                </div>
-                <hr>
-           </div>
-
-            <div class="row">
-                <div class="col">
-                    <p>XL <span></span></p>
-                </div>
-           
-                    <div class="col">
-                        <p>107–111</p>
-                    </div>
-            
-
-                <div class="col">
-                    <p>91–95</p>
-                </div>
-                <hr>
-           </div>
-
-           <div class="row">
-                <div class="col">
-                    <p>XXL <span></span></p>
-                </div>
-           
-                    <div class="col">
-                        <p>112-116</p>
-                    </div>
-            
-
-                <div class="col">
-                    <p>96-100</p>
-                </div>
-                <hr>
-           </div>
-
-           
-        </div>
-
-    </div>
-</section>
-
-<section>
-    <div class="row">
-        <div class="col">
-            <h5 class="spanRed">COMPLETA TU SELECCIÓN</h5>
-            <h2>Una misma intención.</h2>
-
-     <div class="row">
-            <div class="col-md-4 ">
-                <div >
-                    <div class="">
-                      <img
-                        src="../assets/images/shopping/task2.png"
-                        class="card-img-top"
-                        alt="Sugerencia 1"
-                      />
-                        <div>
-                          
-                          <p>Corte masculino · Pantalones</p>
-                          <h5>Pantalón Evan</h5>
-                          <p>$450.00 MXN</p>
-                            <div class="contenedor-circulos">
-                                <span class="circulo blanco"></span>
-                                <span class="circulo negro"></span>
-                                <span class="circulo azul"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div> 
-            </div> 
-              
-            <div class="col-md-4">
-                <div >
-                    <div class="">
-                      <img
-                        src="../assets/images/shopping/task3.png"
-                        class="card-img-top"
-                        alt="Sugerencia 2"
-                      />
-                        <div>
-                          
-                          <p>Corte masculino · Filipinas</p>
-                          <h5>Filipina Evan</h5>
-                          <p>$500.00 MXN</p>
-                              <div class="contenedor-circulos">
-                                <span class="circulo blanco"></span>
-                                <span class="circulo negro"></span>
-                                <span class="circulo azul"></span>
-                            </div>
-
-                        </div>
-                    </div>
-                </div> 
-            </div> 
-
-            <div class="col-md-4 ">
-                <div >
-                    <div class="">
-                      <img
-                        src="../assets/images/shopping/task4.png"
-                        class="card-img-top"
-                        alt="Sugerencia 3"
-                      />
-                        <div>
-                          
-                          <p>Corte masculino · Filipinas</p>
-                          <h5>Filipina Impala</h5>
-                          <p>$450.00 MXN</p>
-                            <div class="contenedor-circulos">
-                                <span class="circulo blanco"></span>
-                                <span class="circulo negro"></span>
-                                <span class="circulo azul"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div> 
-            </div> 
-        </div>
-    </div>
-</section>
-
-<br>
-
-    </div>
-
-        <!-- Footer -->
     <footer id="footer"></footer>
 
-        <!-- Javascript -->
     <script type="module" src="../js/main.js"></script>
+    <script src="../js/shopping_cart.js"></script>
 
-    <!-- JS Bootstrap -->
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-      crossorigin="anonymous"
-    >
-    </script>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

@@ -44,6 +44,11 @@
   letter-spacing: -0.02em;
   color: #E8E7E3; 
 }
+.AlingCenter{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
 .cardFinich{
     background-color: #2E313D; 
@@ -77,12 +82,21 @@
   transition: transform 0.6s;
   transform-style: preserve-3d;
 }
+.cardMark{
+
+  /*white-space: nowrap;      /* Evita que el texto baje a otra línea */
+  overflow: hidden;         /* Oculta el texto que se sale del contenedor */
+  text-overflow: ellipsis;  /* Agrega los puntos suspensivos (...) al final */
+  max-width: 100%;  
+  /* Ajusta el tamaño según tus necesidades */
+}
 
 .flip-card:hover .flip-card-inner {
   transform: rotateY(180deg);
 }
 
 .flip-card-front, .flip-card-back {
+  /*font-size: clamp(0.5rem, 2.5vw, .60rem);*/
   position: absolute;
   top: 0;
   left: 0;
