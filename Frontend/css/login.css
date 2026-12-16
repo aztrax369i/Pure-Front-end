@@ -100,6 +100,10 @@
     border-radius: 3px;
 }
 
+.recovery-alert{
+    display: none;
+}
+
 .form-alert-title{
     font-size: 13px;
     color: #B0000B;

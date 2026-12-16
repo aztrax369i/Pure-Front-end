@@ -3,7 +3,7 @@ import { users } from './Data/users.js';
 const form = document.querySelector(".register-form");
 const error = document.querySelector(".register-error");
 
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
 
     e.preventDefault();
 
@@ -27,26 +27,10 @@ form.addEventListener("submit", (e) => {
     const terms = termsCheckbox.checked;
     const news = newsInput.checked;
 
-
     const emailValidate = users.find(user => user.email === email);
     const passwordsValidate = password === confirmPassword ? true : false;
 
-    if (!emailValidate && passwordsValidate) {
-
-        const newUser = {
-            name: name,
-            lastname: lastname,
-            email: email,
-            phone: phone ? phone : "",
-            sector: sector,
-            password: password,
-            confirm_Password: confirmPassword,
-            terms: terms,
-            news: news
-        }
-
-        users.push(newUser)
-        localStorage.setItem("users", JSON.stringify(users));
+    if (passwordsValidate) {
 
         form.reset();
 
