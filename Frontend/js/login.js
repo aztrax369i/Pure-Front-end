@@ -1,65 +1,63 @@
-import { users } from './Data/users.js';
+import { loginUser } from "../app.js";
 
 // Obtiene los elementos de la página
-const btnLogin = document.querySelector(".login-form");
-const alert = document.getElementById("form-alert");
-const btnRecovery = document.querySelector(".recovery-form");
+const formLogin = document.getElementById("login-form");
+const alertBox = document.getElementById("form-alert");
+
+
+const formRecovery = document.getElementById("recovery-form");
+const recoveryAlert = document.getElementById("recovery-alert");
 
 // Detecta el click del botón iniciar sesión
-btnLogin.addEventListener("submit", (e) => {
+formLogin.addEventListener("submit", async (e) => {
 
     e.preventDefault();  
 
-    const emailInput = document.getElementById("email");
-    const passwordInput = document.getElementById("password");
-    
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-    const findUser = users.find(user => user.email === email && user.password === password );
+    try {
+        const data = await loginUser(email, password);
 
-    if (findUser) {
+        if (!data.token) {
+            throw new Error("No se recibio el token de acceso");
+        }
 
-        emailInput.value = "";
-        passwordInput.value = "";
-        
-        localStorage.setItem("user", email);
+        localStorage.setItem("token", data.token);
 
-        window.location.href = "../index.html";
+        formLogin.reset();
 
-    } else { 
-        alert.style.display = "block";
+        const returnUrl = localStorage.getItem("returnUrl");
+        localStorage.removeItem("returnUrl");
+
+        if (returnUrl) {
+            window.location.href = returnUrl;
+        } else { 
+            window.location.href = "../index.html";
+        }
+
+    } catch (error) { 
+        if (alertBox) { 
+            const msgElement = alertBox.querySelector(".form-alert-message");
+
+            if (msgElement) { 
+                msgElement.textContent = error.message;
+            }
+
+            alertBox.style.display = "block";
+        }
     }
 });
 
 // Recupera los datos del usuario si este existe
-btnRecovery.addEventListener("submit", (e) => {
+if (formRecovery) { 
+    formRecovery.addEventListener("submit", (e) => { 
+        e.preventDefault();
 
-    e.preventDefault();
+        formRecovery.reset();
 
-    const emailInputRecovery = document.getElementById("recovery-email");
-
-    const email = emailInputRecovery.value.trim();
-
-    const findUser = users.find(user => user.email === email);
-
-    if (findUser) {
-        
-        const emailInput = document.getElementById("email");
-        const passwordInput = document.getElementById("password");
-
-        emailInput.value = findUser.email;
-        passwordInput.value = findUser.password;
-
-        passwordInput.disabled = true;
-
-        emailInputRecovery.value = "";
-
-        window.scrollTo({
-            top: 20,
-            behavior: "smooth"
-        });
-    } else {
-        emailInputRecovery.value = "";
-    }
-});
+        if (recoveryAlert) { 
+            recoveryAlert.style.display = "block";
+        }
+    })
+}

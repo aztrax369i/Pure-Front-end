@@ -3,10 +3,11 @@ import { loadComponent } from "./components.js";
 loadComponent("navbar", "./components/navbar.html");
 loadComponent("footer", "./components/footer.html");
 
-// Valida que el usuario tiene una sesión activa
-const userActive = localStorage.getItem("user");
-const ruta = window.location.pathname.includes("/pages/") ? "." : "./pages";
-
-if (!userActive && !window.location.pathname.includes("login.html")) { 
-    window.location.href = `${ruta}/login.html`;
-}
+// Guarda la página actual antes de navegar al login
+document.addEventListener("click", (e) => {
+    const link = e.target.closest("a");
+    if (link && link.getAttribute("href")?.includes("login.html")) { 
+        if (!window.location.pathname.includes("login.html") && !window.location.pathname.includes("register.html"))
+            localStorage.setItem("returnUrl", window.location.href);       
+    }
+});
