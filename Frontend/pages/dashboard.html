@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Panel de control · PURE — Uniformes Profesionales</title>
+  <!-- Oculta el panel hasta validar al administrador -->
+  <script>
+    document.documentElement.classList.add("pure-guard");
+
+    // Muestra un aviso si los scripts no cargan
+    window.PURE_FALLO = function (msg) {
+      if (window.PURE_REDIRIGIENDO) return;
+      document.documentElement.classList.remove("pure-guard");
+      var pintar = function () {
+        if (document.getElementById("pureFatal")) return;
+        var d = document.createElement("div");
+        d.id = "pureFatal";
+        d.className = "pure-fatal";
+        d.setAttribute("role", "alert");
+        d.innerHTML = "<b>El panel no pudo cargar sus scripts.</b> " + msg +
+          "<br><small>Revisa que existan dashboard.js, pure-data.js y catalog.js en la carpeta js " +
+          "y abre el sitio con Live Server.</small>";
+        document.body.insertBefore(d, document.body.firstChild);
+      };
+      if (document.body) pintar();
+      else document.addEventListener("DOMContentLoaded", pintar);
+    };
+
+    if (location.protocol === "file:") {
+      window.addEventListener("DOMContentLoaded", function () {
+        window.PURE_FALLO("El archivo se abrió directo sin servidor.");
+      });
+    }
+
+    window.addEventListener("error", function (e) {
+      if (document.documentElement.classList.contains("pure-guard") && e.message) {
+        window.PURE_FALLO(e.message);
+      }
+    });
+
+    setTimeout(function () {
+      if (document.documentElement.classList.contains("pure-guard")) {
+        window.PURE_FALLO("El panel tardó demasiado en iniciar.");
+      }
+    }, 6000);
+  </script>
+
+  <!-- CSS del sitio -->
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/navbar.css">
+  <link rel="stylesheet" href="../css/footer.css">
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=GFS+Didot&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <!-- CSS del panel -->
+  <link href="../css/dashboard.css" rel="stylesheet">
+</head>
+
+<body class="pure-admin">
+
+  <!-- Navbar del sitio -->
+  <header id="navbar"></header>
+
+  <div class="pure-shell">
+
+  <!-- Menú lateral en escritorio -->
+  <aside class="pure-sidebar d-none d-lg-flex" aria-label="Navegación del panel">
+    <a class="pure-logo" href="#resumen" aria-label="PURE — Uniformes Profesionales">
+      <span class="pure-logo__word">PURE</span>
+      <span class="pure-logo__bar"></span>
+      <span class="pure-logo__sub">UNIFORMES PROFESIONALES</span>
+    </a>
+    <span class="pure-sidebar__label">Administración</span>
+    <nav class="pure-nav">
+      <a href="#resumen" class="is-active" data-nav="resumen">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+        </svg>
+        Resumen y Ventas
+      </a>
+      <a href="#catalogo" data-nav="pedidos">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 7l9-4 9 4-9 4zM3 7v10l9 4 9-4V7M12 11v10" />
+        </svg>
+        Pedidos <span class="pure-nav__count" data-pending-count>0</span>
+      </a>
+      <a href="#catalogo" data-nav="inventario">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 3l4 3 4-3 5 2-2 6-3-1v11H8V10l-3 1-2-6z" />
+        </svg>
+        Gestión de Productos
+      </a>
+    </nav>
+    <div class="pure-sidebar__foot">
+      <a href="../index.html" class="pure-store-link">Ir a la tienda
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 17L17 7M9 7h8v8" />
+        </svg>
+      </a>
+      <a href="./product.html" class="pure-store-link">Ver catálogo publicado
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 17L17 7M9 7h8v8" />
+        </svg>
+      </a>
+      <button type="button" class="pure-reset" data-reset>Restablecer datos</button>
+      <span class="pure-sidebar__user" data-admin-email>—</span>
+      <button type="button" class="pure-logout" data-logout>Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <!-- Barra del panel en móvil -->
+  <header class="pure-topbar d-lg-none">
+    <button class="pure-icon-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuMovil"
+      aria-controls="menuMovil" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h10" />
+      </svg>
+    </button>
+    <span class="pure-mono" aria-label="PURE">P</span>
+    <span class="pure-avatar" aria-label="Administrador" data-admin-initials>AD</span>
+  </header>
+
+  <div class="offcanvas offcanvas-start pure-offcanvas" tabindex="-1" id="menuMovil" aria-labelledby="menuMovilLabel">
+    <div class="offcanvas-header">
+      <span class="pure-mono" id="menuMovilLabel">P</span>
+      <button type="button" class="pure-icon-btn" data-bs-dismiss="offcanvas" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+    <div class="offcanvas-body">
+      <span class="pure-sidebar__label">Administración</span>
+      <nav class="pure-nav">
+        <a href="#resumen" class="is-active" data-nav="resumen" data-bs-dismiss="offcanvas">Resumen y Ventas</a>
+        <a href="#catalogo" data-nav="pedidos" data-bs-dismiss="offcanvas">Pedidos <span class="pure-nav__count"
+            data-pending-count>0</span></a>
+        <a href="#catalogo" data-nav="inventario" data-bs-dismiss="offcanvas">Gestión de Productos</a>
+      </nav>
+      <a href="../index.html" class="pure-store-link mt-auto">Ir a la tienda →</a>
+      <a href="./product.html" class="pure-store-link">Ver catálogo publicado →</a>
+      <button type="button" class="pure-reset" data-reset data-bs-dismiss="offcanvas">Restablecer datos</button>
+      <span class="pure-sidebar__user" data-admin-email>—</span>
+      <button type="button" class="pure-logout" data-logout>Cerrar sesión</button>
+    </div>
+  </div>
+
+  <!-- Contenido -->
+  <main class="pure-main" id="resumen">
+    <div class="pure-crumb">Administración / <b>Resumen y ventas</b></div>
+
+    <!-- Encabezado -->
+    <section class="pure-head">
+      <div>
+        <span class="pure-eyebrow">Control de operaciones</span>
+        <h1 class="pure-title">Panel de control.</h1>
+        <p class="pure-subtitle">Ventas, pedidos y catálogo de la tienda en un solo lugar.</p>
+      </div>
+      <div class="pure-head__actions">
+        <button type="button" class="btn btn-pure btn-pure-outline" id="btnNuevoPedido">Registrar pedido</button>
+        <button type="button" class="btn btn-pure btn-pure-red" id="btnAgregar">
+          <span aria-hidden="true">+</span> Agregar producto
+        </button>
+      </div>
+    </section>
+
+    <!-- Indicadores -->
+    <section class="row g-3 pure-kpis" aria-label="Métricas">
+      <div class="col-12 col-md-4">
+        <article class="pure-kpi">
+          <span class="pure-kpi__label">Ventas del mes</span>
+          <strong class="pure-kpi__value" id="kpiVentas">$0</strong>
+          <span class="pure-kpi__meta" id="kpiVentasMeta">Sin ventas este mes</span>
+        </article>
+      </div>
+      <div class="col-12 col-md-4">
+        <article class="pure-kpi">
+          <span class="pure-kpi__label">Pedidos pendientes de envío</span>
+          <strong class="pure-kpi__value" id="kpiPendientes">0</strong>
+          <span class="pure-kpi__meta pure-kpi__meta--alert" id="kpiPendientesMeta">Por preparar hoy</span>
+        </article>
+      </div>
+      <div class="col-12 col-md-4">
+        <article class="pure-kpi">
+          <span class="pure-kpi__label">Total de productos activos</span>
+          <strong class="pure-kpi__value" id="kpiActivos">0</strong>
+          <span class="pure-kpi__meta" id="kpiActivosMeta">en catálogo</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tabla y formularios -->
+    <section class="row g-4 pure-split" id="catalogo">
+
+      <!-- Inventario y pedidos -->
+      <div class="col-12 pure-col-60">
+        <div class="pure-panel">
+          <div class="pure-panel__head">
+            <div class="pure-tabs" role="tablist" aria-label="Vista de la tabla">
+              <button type="button" role="tab" class="is-active" aria-selected="true"
+                data-tab="inventario">Inventario</button>
+              <button type="button" role="tab" aria-selected="false" data-tab="pedidos">Pedidos recientes</button>
+            </div>
+            <label class="pure-search">
+              <span class="visually-hidden">Buscar</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" />
+                <path d="M16 16l4.5 4.5" />
+              </svg>
+              <input type="search" id="buscador" placeholder="Buscar producto…" autocomplete="off">
+            </label>
+          </div>
+
+          <div class="table-responsive-lg">
+            <table class="pure-table" aria-live="polite">
+              <thead id="tablaHead"></thead>
+              <tbody id="tablaBody"></tbody>
+            </table>
+          </div>
+          <div class="pure-panel__foot">
+            <span id="tablaConteo">—</span>
+            <span class="pure-legend"><i class="dot ok"></i>Activo <i class="dot low"></i>Stock bajo <i
+                class="dot out"></i>Agotado</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Formulario de producto -->
+      <div class="col-12 pure-col-40">
+        <form class="pure-form" id="formProducto" novalidate>
+          <span class="pure-eyebrow">Formulario rápido</span>
+          <h2 class="pure-form__title" id="formTitulo">Nuevo producto.</h2>
+          <div class="pure-callout d-none" id="formAviso"></div>
+
+          <input type="hidden" id="prodId">
+          <div class="row g-3">
+            <div class="col-7">
+              <label class="pure-label" for="prodNombre">Modelo <i>*</i></label>
+              <input class="form-control" id="prodNombre" maxlength="60" placeholder="Ej. Ares">
+              <div class="invalid-feedback">Escribe el modelo.</div>
+            </div>
+            <div class="col-5">
+              <label class="pure-label" for="prodGenero">Corte <i>*</i></label>
+              <select class="form-select" id="prodGenero"><!-- Lo llena el JS --></select>
+              <div class="invalid-feedback">Elige el corte.</div>
+            </div>
+            <div class="col-7">
+              <label class="pure-label" for="prodCategoria">Tipo de prenda <i>*</i></label>
+              <select class="form-select" id="prodCategoria"><!-- Lo llena el JS --></select>
+              <div class="invalid-feedback">Elige una categoría.</div>
+            </div>
+            <div class="col-5">
+              <label class="pure-label" for="prodPrecio">Precio base (MXN) <i>*</i></label>
+              <input class="form-control" id="prodPrecio" type="number" min="1" step="0.01" inputmode="decimal"
+                placeholder="0.00">
+              <div class="invalid-feedback">Precio mayor a 0.</div>
+            </div>
+            <div class="col-12">
+              <label class="pure-label" for="prodColores">Colores <i>*</i></label>
+              <input class="form-control" id="prodColores" maxlength="160" placeholder="Blanco, Negro, Azul petróleo">
+              <div class="pure-help">Separados por coma. Cada color se publica como variante en la tienda.</div>
+              <div class="invalid-feedback">Escribe al menos un color.</div>
+            </div>
+            <div class="col-12">
+              <span class="pure-label" id="lblTallas">Tallas <i>*</i></span>
+              <div class="pure-sizes" role="group" aria-labelledby="lblTallas" id="prodTallas">
+                <!-- Lo llena el JS -->
+              </div>
+              <div class="invalid-feedback" id="tallasError">Selecciona al menos una talla.</div>
+            </div>
+            <div class="col-4">
+              <label class="pure-label" for="prodStock">Stock <i>*</i></label>
+              <input class="form-control" id="prodStock" type="number" min="0" step="1" inputmode="numeric"
+                placeholder="0">
+              <div class="invalid-feedback">Entero ≥ 0.</div>
+            </div>
+            <div class="col-8">
+              <label class="pure-label" for="prodImagen">Imagen</label>
+              <input class="form-control" id="prodImagen" type="text" spellcheck="false"
+                placeholder="../assets/images/Product/archivo.png">
+              <div class="invalid-feedback">Ruta del proyecto o URL http(s) a una imagen.</div>
+            </div>
+            <div class="col-12">
+              <label class="pure-label" for="prodDescripcion">Descripción</label>
+              <textarea class="form-control" id="prodDescripcion" rows="4" maxlength="500"
+                placeholder="Corte, tela, bolsillos, cuidados…"></textarea>
+              <div class="pure-help"><span id="descContador">0</span> / 500 caracteres</div>
+            </div>
+          </div>
+
+          <div class="pure-form__actions">
+            <button type="submit" class="btn btn-pure btn-pure-red" id="btnGuardar">Guardar</button>
+            <button type="button" class="btn btn-pure btn-pure-ink" id="btnLimpiar">Limpiar</button>
+          </div>
+          <p class="pure-help mt-3 mb-0">Al guardar, el producto se publica en <a href="./product.html">Productos</a> (clave <code>catalogo_pure</code>).</p>
+        </form>
+
+        <!-- Categorías -->
+        <form class="pure-form pure-cats" id="formCategoria" novalidate>
+          <span class="pure-eyebrow">Clases de producto</span>
+          <h2 class="pure-form__title pure-form__title--sm">Categorías.</h2>
+          <label class="pure-label" for="catNombre">Nueva categoría</label>
+          <div class="pure-inline">
+            <input class="form-control" id="catNombre" maxlength="30" placeholder="Ej. Batas, Chaquetas de chef…">
+            <button type="submit" class="btn btn-pure btn-pure-ink">Agregar</button>
+          </div>
+          <div class="invalid-feedback" id="catError">Escribe un nombre que no exista.</div>
+          <ul class="pure-chips" id="listaCategorias" aria-label="Categorías existentes"></ul>
+        </form>
+      </div>
+    </section>
+
+    <p class="pure-foot">PURE Uniformes Profesionales. Panel administrativo</p>
+  </main>
+
+  </div>
+
+  <!-- Footer del sitio -->
+  <footer id="footer"></footer>
+
+  <!-- Modal para registrar pedido -->
+  <div class="modal fade" id="modalPedido" tabindex="-1" aria-labelledby="modalPedidoTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content pure-modal" id="formPedido" novalidate>
+        <span class="pure-eyebrow">Ventas</span>
+        <h2 class="pure-form__title" id="modalPedidoTitulo">Registrar pedido.</h2>
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="pure-label" for="pedCliente">Cliente <i>*</i></label>
+            <input class="form-control" id="pedCliente" maxlength="60" placeholder="Nombre o empresa">
+            <div class="invalid-feedback">Escribe el nombre del cliente.</div>
+          </div>
+          <div class="col-12">
+            <label class="pure-label" for="pedProducto">Producto <i>*</i></label>
+            <select class="form-select" id="pedProducto"></select>
+            <div class="invalid-feedback">Elige un producto con stock.</div>
+          </div>
+          <div class="col-6">
+            <label class="pure-label" for="pedColor">Color <i>*</i></label>
+            <select class="form-select" id="pedColor"></select>
+            <div class="invalid-feedback">Elige un color.</div>
+          </div>
+          <div class="col-6">
+            <label class="pure-label" for="pedTalla">Talla <i>*</i></label>
+            <select class="form-select" id="pedTalla"></select>
+            <div class="invalid-feedback">Elige una talla.</div>
+          </div>
+          <div class="col-12">
+            <label class="pure-label" for="pedCantidad">Cantidad <i>*</i></label>
+            <input class="form-control" id="pedCantidad" type="number" min="1" step="1" value="1" inputmode="numeric">
+            <div class="invalid-feedback" id="pedCantidadError">Cantidad no disponible.</div>
+          </div>
+          <div class="col-12">
+            <label class="pure-label" for="pedPago">Estado del pago</label>
+            <select class="form-select" id="pedPago">
+              <option value="pagado">Pagado</option>
+              <option value="pendiente">Pago pendiente</option>
+            </select>
+          </div>
+        </div>
+        <div class="pure-total"><span>Total</span><strong id="pedTotal">$0</strong></div>
+        <div class="pure-form__actions">
+          <button type="submit" class="btn btn-pure btn-pure-red">Registrar</button>
+          <button type="button" class="btn btn-pure btn-pure-ink" data-bs-dismiss="modal">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal de confirmación -->
+  <div class="modal fade" id="modalConfirmar" tabindex="-1" aria-labelledby="modalConfirmarTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content pure-modal">
+        <span class="pure-eyebrow" id="modalConfirmarEyebrow">Confirmar</span>
+        <h2 class="pure-form__title" id="modalConfirmarTitulo">¿Continuar?</h2>
+        <p class="pure-subtitle" id="modalConfirmarTexto"></p>
+        <div class="pure-form__actions">
+          <button type="button" class="btn btn-pure btn-pure-red" id="btnConfirmar">Confirmar</button>
+          <button type="button" class="btn btn-pure btn-pure-ink" data-bs-dismiss="modal">Volver</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pure-toast" id="pureToast" role="status" aria-live="polite"></div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <!-- Navbar y footer del sitio -->
+  <script type="module" src="../js/main.js"></script>
+
+  <!-- Panel -->
+  <script type="module" src="../js/dashboard.js"
+    onerror="window.PURE_FALLO('No se encontró dashboard.js o uno de sus archivos.')"></script>
+
+  <noscript>
+    <style>.pure-guard body{visibility:visible}</style>
+    <p style="padding:2rem">El panel necesita JavaScript.</p>
+  </noscript>
+</body>
+
+</html>
