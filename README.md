@@ -173,7 +173,7 @@ Base: `http://localhost:8080/api/v1`
 ```bash
 curl -u admin@pure.mx:UnaClaveSegura2026 http://localhost:8080/api/v1/auth/me
 ```
-<!--
+
 Detalle completo en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md).
 
 ## 📁 Estructura
