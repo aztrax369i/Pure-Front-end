@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detalle de producto | PURE</title>
+  <meta name="description" content="Elige color, talla y cantidad de tu uniforme PURE. Consulta la guía de tallas y los cuidados de la prenda.">
+  <meta name="theme-color" content="#2e313d">
+
+  <!-- Conexion con la API -->
+  <meta name="pure-api-base" content="http://localhost:8080/api/v1">
+
+  <!-- Vista previa al compartir -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="PURE">
+  <meta property="og:title" content="Detalle de producto | PURE">
+  <meta property="og:description" content="Elige color, talla y cantidad de tu uniforme PURE. Consulta la guía de tallas y los cuidados de la prenda.">
+  <meta property="og:url" content="https://www.pure.example/pages/detalle-producto.html">
+  <meta property="og:image" content="https://www.pure.example/assets/images/brand/og-pure.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/images/brand/favicon.svg" type="image/svg+xml">
+
+  <!-- Fuentes y librerias -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" crossorigin="anonymous">
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/pages/shop.css">
+
+  <!-- Datos estructurados dinamicos -->
+  <script type="application/ld+json" id="jsonld-producto">{}</script>
+
+  <!-- Scripts diferidos -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/pages/product-detail.page.js"></script>
+</head>
+
+<body data-root="../" data-page="productos">
+  <header id="navbar" class="pure-site-header">
+    <noscript>
+      <nav class="pure-container py-3 d-flex flex-wrap gap-3" aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a href="../pages/nosotros.html">Nosotros</a>
+        <a href="../pages/contacto.html">Contacto</a>
+        <a href="../pages/productos.html">Productos</a>
+      </nav>
+    </noscript>
+  </header>
+
+  <main id="contenido">
+    <div class="pure-container pt-4 pt-lg-5">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+          <li class="breadcrumb-item"><a href="./productos.html">Productos</a></li>
+          <li class="breadcrumb-item" id="migas-corte" hidden><a href="./productos.html"></a></li>
+          <li class="breadcrumb-item" id="migas-prenda" hidden><a href="./productos.html"></a></li>
+          <li class="breadcrumb-item active" aria-current="page" id="migas-actual">Detalle del producto</li>
+        </ol>
+      </nav>
+    </div>
+
+    <div id="producto-cargando" class="d-flex justify-content-center py-5">
+      <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Cargando producto</span></div>
+    </div>
+
+    <!-- Producto no encontrado -->
+    <section id="producto-error" class="pure-container py-5 text-center" hidden>
+      <h2 class="pure-h3 mb-3">No encontramos este producto.</h2>
+      <p class="mb-4">Es posible que ya no esté disponible o que el enlace sea incorrecto.</p>
+      <a class="btn btn-primary" href="./productos.html">Ver catálogo <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    </section>
+
+    <!-- Ficha de producto -->
+    <article id="producto" class="pure-container pt-4 pb-5" hidden>
+      <div class="pure-pdp">
+        <div class="pure-pdp__gallery">
+          <div class="pure-pdp__main">
+            <img id="producto-img" class="pure-media" src="" alt="" width="680" height="760" fetchpriority="high" decoding="async">
+          </div>
+          <div class="pure-pdp__thumbs" role="group" aria-label="Vistas del producto">
+            <button type="button" class="pure-thumb is-active" aria-pressed="true" data-view="frontal">
+              <img class="pure-media" src="" alt="" width="335" height="150" decoding="async">
+              <span class="visually-hidden">Vista frontal</span>
+            </button>
+            <button type="button" class="pure-thumb" aria-pressed="false" data-view="conjunto">
+              <img class="pure-media" src="" alt="" width="335" height="150" decoding="async">
+              <span class="visually-hidden">Conjunto sugerido</span>
+            </button>
+          </div>
+          <p class="pure-note mt-2 mb-0">Vista frontal · Conjunto sugerido</p>
+        </div>
+
+        <div class="pure-pdp__info">
+          <p class="pure-eyebrow mb-3" id="producto-meta"></p>
+          <h1 class="pure-display mb-3" id="producto-nombre"></h1>
+          <p class="pure-pdp__price mb-3" id="producto-precio"></p>
+          <p class="pure-note mb-4">Precio en MXN. Impuestos ya incluidos.</p>
+          <hr class="pure-rule mb-4">
+          <p class="mb-4" id="producto-descripcion">Un esencial de líneas limpias. Cuello en V, manga corta y bolsillos frontales para una silueta profesional que acompaña cada movimiento.</p>
+
+          <form id="form-agregar" class="d-flex flex-column gap-4" novalidate>
+            <fieldset>
+              <legend class="form-label">Color: <span class="fw-normal" id="color-elegido"></span></legend>
+              <div id="opciones-color" class="d-flex flex-wrap gap-2"></div>
+              <div class="invalid-feedback d-block" id="color-error" aria-live="polite"></div>
+            </fieldset>
+            <fieldset>
+              <legend class="visually-hidden">Talla</legend>
+              <div class="d-flex justify-content-between align-items-baseline mb-2">
+                <a class="pure-link pure-link--sm" href="#guia-tallas">Guía de tallas <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                <span class="form-label mb-0" aria-hidden="true">Talla: <span id="talla-elegida">elige una</span></span>
+              </div>
+              <div id="opciones-talla" class="d-flex flex-wrap gap-2"></div>
+              <div class="invalid-feedback d-block" id="talla-error" aria-live="polite"></div>
+            </fieldset>
+            <div id="grupo-material" hidden>
+              <label class="form-label" for="material">Material</label>
+              <select class="form-select is-valid" id="material" name="material"></select>
+            </div>
+            <p class="pure-stock mb-0" id="producto-stock">Disponible para agregar</p>
+            <div>
+              <label class="visually-hidden" for="cantidad">Cantidad</label>
+              <div class="d-flex flex-wrap gap-3">
+                <div class="pure-stepper">
+                  <button class="pure-stepper__btn" type="button" data-qty="-1" aria-label="Disminuir cantidad"><i class="bi bi-dash" aria-hidden="true"></i></button>
+                  <input class="pure-stepper__input" type="number" id="cantidad" name="cantidad" value="1" min="1" max="99" step="1" inputmode="numeric" required>
+                  <button class="pure-stepper__btn" type="button" data-qty="1" aria-label="Aumentar cantidad"><i class="bi bi-plus" aria-hidden="true"></i></button>
+                </div>
+                <button type="submit" class="btn btn-primary flex-grow-1">Agregar al carrito <i class="bi bi-bag" aria-hidden="true"></i></button>
+              </div>
+              <div class="invalid-feedback" id="cantidad-error"></div>
+            </div>
+            <div id="agregar-alerta" class="alert alert-success mb-0" role="status" hidden></div>
+          </form>
+
+          <hr class="pure-rule my-4">
+          <ul class="pure-checklist list-unstyled mb-0">
+            <li id="producto-material"></li>
+            <li id="producto-tallas"></li>
+            <li>Pago seguro y confirmación por correo</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- Detalle y guia de tallas -->
+    <section class="pure-container pure-section pt-lg-4" aria-label="Detalle y medidas">
+      <div class="row g-4 g-lg-5">
+        <div class="col-12 col-lg-6 pe-lg-5">
+          <p class="pure-eyebrow mb-2">En el detalle</p>
+          <h2 class="pure-h3 mb-4">Pensada para tu ritmo.</h2>
+          <p class="mb-4">Corte recto, costuras discretas y bolsillos funcionales. Combina filipina y pantalón del mismo modelo para una imagen coordinada.</p>
+          <hr class="pure-rule mb-4">
+          <h3 class="pure-sans fs-6 fw-semibold mb-2">Cuidado de la prenda</h3>
+          <p class="pure-small mb-0">Consulta la etiqueta antes del primer lavado. La temperatura y el método de planchado se confirmarán con la composición definitiva.</p>
+        </div>
+        <div class="col-12 col-lg-6" id="guia-tallas">
+          <h2 class="pure-h3 mb-2" id="tallas-titulo">Encuentra tu medida.</h2>
+          <p class="pure-note mb-3">Medidas corporales orientativas en cm · Tabla de ejemplo.</p>
+          <div class="table-responsive">
+            <table class="table pure-size-table mb-0" aria-labelledby="tallas-titulo">
+              <thead>
+                <tr><th scope="col">Talla</th><th scope="col">Pecho</th><th scope="col">Cintura</th></tr>
+              </thead>
+              <tbody>
+                <tr data-talla="XS"><th scope="row">XS</th><td>87–91</td><td>71–75</td></tr>
+                <tr data-talla="S"><th scope="row">S</th><td>92–96</td><td>76–80</td></tr>
+                <tr data-talla="M"><th scope="row">M</th><td>97–101</td><td>81–85</td></tr>
+                <tr data-talla="L"><th scope="row">L</th><td>102–106</td><td>86–90</td></tr>
+                <tr data-talla="XL"><th scope="row">XL</th><td>107–111</td><td>91–95</td></tr>
+                <tr data-talla="XXL"><th scope="row">XXL</th><td>112–116</td><td>96–100</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Productos relacionados -->
+    <section class="pure-container pb-5 mb-lg-4" aria-labelledby="relacionados-titulo" id="relacionados-seccion" hidden>
+      <p class="pure-eyebrow mb-2">Completa tu selección</p>
+      <h2 id="relacionados-titulo" class="pure-h2 mb-4 pb-lg-3">Una misma intención.</h2>
+      <div id="relacionados" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4"></div>
+    </section>
+
+    <!-- Plantilla de tarjeta -->
+    <template id="tpl-producto">
+      <div class="col">
+        <article class="h-100">
+          <a class="pure-card__link" href="#">
+            <span class="d-block pure-card__frame mb-3"><img class="pure-card__media pure-card__media--related" src="" alt="" width="600" height="800" loading="lazy" decoding="async"></span>
+            <span class="d-block pure-card__meta mb-2" data-field="meta"></span>
+            <h3 class="pure-card__title mb-1" data-field="title"></h3>
+            <p class="pure-card__price mb-2" data-field="price"></p>
+            <ul class="list-inline mb-0" data-field="swatches" aria-label="Colores disponibles"></ul>
+          </a>
+        </article>
+      </div>
+    </template>
+  </main>
+
+  <footer id="footer" class="pure-site-footer"></footer>
+</body>
+</html>

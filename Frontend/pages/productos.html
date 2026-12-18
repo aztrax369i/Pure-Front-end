@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catálogo de uniformes médicos | PURE</title>
+  <meta name="description" content="Explora filipinas, pantalones y prendas de abrigo PURE. Filtra por corte masculino, femenil o materno, prenda, color y material.">
+  <link rel="canonical" href="https://www.pure.example/pages/productos.html">
+  <meta name="theme-color" content="#2e313d">
+
+  <!-- Conexion con la API -->
+  <meta name="pure-api-base" content="http://localhost:8080/api/v1">
+
+  <!-- Vista previa al compartir -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="PURE">
+  <meta property="og:title" content="Catálogo de uniformes médicos | PURE">
+  <meta property="og:description" content="Explora filipinas, pantalones y prendas de abrigo PURE. Filtra por corte masculino, femenil o materno, prenda, color y material.">
+  <meta property="og:url" content="https://www.pure.example/pages/productos.html">
+  <meta property="og:image" content="https://www.pure.example/assets/images/brand/og-pure.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/images/brand/favicon.svg" type="image/svg+xml">
+
+  <!-- Fuentes y librerias -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" crossorigin="anonymous">
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/pages/shop.css">
+
+  <!-- Datos estructurados -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://www.pure.example/"}, {"@type": "ListItem", "position": 2, "name": "Productos", "item": "https://www.pure.example/pages/productos.html"}]}</script>
+
+  <!-- Scripts diferidos -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/pages/catalog.page.js"></script>
+</head>
+
+<body data-root="../" data-page="productos">
+  <header id="navbar" class="pure-site-header">
+    <noscript>
+      <nav class="pure-container py-3 d-flex flex-wrap gap-3" aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a href="../pages/nosotros.html">Nosotros</a>
+        <a href="../pages/contacto.html">Contacto</a>
+        <a href="../pages/productos.html">Productos</a>
+      </nav>
+    </noscript>
+  </header>
+
+  <main id="contenido">
+    <div class="pure-container pt-4 pt-lg-5">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Productos</li>
+        </ol>
+      </nav>
+    </div>
+
+    <!-- Encabezado del catalogo -->
+    <section class="pure-container pt-5 pb-4 pb-lg-5" aria-labelledby="catalogo-titulo">
+      <p class="pure-eyebrow mb-3">El catálogo PURE</p>
+      <h1 id="catalogo-titulo" class="pure-display mb-3">Profesionales por naturaleza.</h1>
+      <p class="pure-lead mb-0 mw-100">Encuentra tu uniforme por corte, prenda y entorno de trabajo. Una selección de líneas precisas y presencia sobria.</p>
+    </section>
+
+    <!-- Accesos rapidos por corte -->
+    <div class="pure-container pb-4 mb-lg-4">
+      <div class="d-flex flex-wrap gap-2 gap-md-3" role="group" aria-label="Filtrar por corte" id="filtro-corte">
+        <input type="radio" class="btn-check" name="corte" id="corte-todos" value="" checked>
+        <label class="btn btn-outline-dark pure-quick" for="corte-todos">Todos</label>
+        <input type="radio" class="btn-check" name="corte" id="corte-hombre" value="Hombre">
+        <label class="btn btn-outline-dark pure-quick" for="corte-hombre">Corte masculino</label>
+        <input type="radio" class="btn-check" name="corte" id="corte-mujer" value="Mujer">
+        <label class="btn btn-outline-dark pure-quick" for="corte-mujer">Corte femenil</label>
+        <input type="radio" class="btn-check" name="corte" id="corte-maternidad" value="Maternidad">
+        <label class="btn btn-outline-dark pure-quick" for="corte-maternidad">Corte materno</label>
+      </div>
+    </div>
+
+    <!-- Filtros y resultados -->
+    <section class="pure-container pb-5" aria-label="Resultados del catálogo">
+      <div class="pure-catalog">
+        <aside class="pure-catalog__side">
+          <div class="offcanvas-lg offcanvas-start" tabindex="-1" id="filtros" aria-labelledby="filtros-titulo">
+            <div class="offcanvas-header">
+              <h2 class="offcanvas-title pure-filter__title" id="filtros-titulo">Filtros</h2>
+              <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#filtros" aria-label="Cerrar filtros"></button>
+            </div>
+            <div class="offcanvas-body">
+              <form id="form-filtros" class="w-100" novalidate>
+                <div class="pure-filter__head d-none d-lg-flex">
+                  <h2 class="pure-filter__title mb-0">Filtros</h2>
+                  <i class="bi bi-sliders2" aria-hidden="true"></i>
+                </div>
+
+                <!-- Busqueda adicional al wireframe -->
+                <div class="pure-filter__search">
+                  <label class="visually-hidden" for="buscar">Buscar productos</label>
+                  <div class="pure-input-icon">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input class="form-control" type="search" id="buscar" name="q" placeholder="Buscar modelo o prenda" maxlength="60" autocomplete="off">
+                  </div>
+                </div>
+
+                <fieldset class="pure-filter">
+                  <legend class="pure-filter__legend">
+                    <button class="pure-filter__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#grupo-corte" aria-expanded="true" aria-controls="grupo-corte">Categoría</button>
+                  </legend>
+                  <div class="collapse show" id="grupo-corte">
+                    <div id="filtro-categoria" class="pure-filter__list">
+                      <div class="form-check"><input class="form-check-input" type="radio" name="corte" id="cat-todos" value="" checked><label class="form-check-label" for="cat-todos">Todos los cortes</label></div>
+                      <div class="form-check"><input class="form-check-input" type="radio" name="corte" id="cat-hombre" value="Hombre"><label class="form-check-label" for="cat-hombre">Corte masculino</label></div>
+                      <div class="form-check"><input class="form-check-input" type="radio" name="corte" id="cat-mujer" value="Mujer"><label class="form-check-label" for="cat-mujer">Corte femenil</label></div>
+                      <div class="form-check"><input class="form-check-input" type="radio" name="corte" id="cat-maternidad" value="Maternidad"><label class="form-check-label" for="cat-maternidad">Corte materno</label></div>
+                    </div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="pure-filter">
+                  <legend class="pure-filter__legend">
+                    <button class="pure-filter__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#grupo-prenda" aria-expanded="true" aria-controls="grupo-prenda">Prenda</button>
+                  </legend>
+                  <div class="collapse show" id="grupo-prenda">
+                    <div id="filtro-prenda" class="pure-filter__list"></div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="pure-filter">
+                  <legend class="pure-filter__legend">
+                    <button class="pure-filter__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#grupo-color" aria-expanded="true" aria-controls="grupo-color">Color</button>
+                  </legend>
+                  <div class="collapse show" id="grupo-color">
+                    <div id="filtro-color" class="pure-filter__list"></div>
+                  </div>
+                </fieldset>
+
+                <fieldset class="pure-filter">
+                  <legend class="pure-filter__legend">
+                    <button class="pure-filter__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#grupo-material" aria-expanded="true" aria-controls="grupo-material">Material</button>
+                  </legend>
+                  <div class="collapse show" id="grupo-material">
+                    <div id="filtro-material" class="pure-filter__list"></div>
+                  </div>
+                </fieldset>
+
+                <button type="reset" class="btn btn-link pure-link mt-4">Restablecer filtros <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>
+              </form>
+            </div>
+          </div>
+        </aside>
+
+        <div class="pure-catalog__main">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <button class="btn btn-sm btn-outline-dark d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filtros" aria-controls="filtros">
+                <i class="bi bi-sliders2" aria-hidden="true"></i>Filtros
+              </button>
+              <p id="catalogo-total" class="pure-small mb-0" aria-live="polite">Cargando productos…</p>
+            </div>
+            <div class="pure-sort">
+              <label class="pure-sort__label" for="orden">Ordenar por:</label>
+              <select class="form-select" id="orden" name="orden">
+                <option value="">Destacados</option>
+                <option value="precio-asc">Precio menor a mayor</option>
+                <option value="precio-desc">Precio mayor a menor</option>
+                <option value="nombre">Nombre A a Z</option>
+              </select>
+            </div>
+          </div>
+          <ul id="filtros-activos" class="pure-chips list-unstyled mb-4" aria-label="Filtros aplicados"></ul>
+          <div id="catalogo-alerta" class="alert alert-danger" role="alert" hidden></div>
+          <div id="catalogo-cargando" class="d-flex justify-content-center py-5">
+            <div class="spinner-border text-primary" role="status"><span class="visually-hidden">Cargando</span></div>
+          </div>
+          <div id="catalogo-grid" class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4 gy-5"></div>
+          <div id="catalogo-vacio" class="text-center py-5" hidden>
+            <p class="pure-h4 mb-3">No encontramos productos con esos filtros.</p>
+            <button type="button" class="btn btn-outline-dark" data-limpiar-filtros>Ver todo el catálogo <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+          </div>
+          <div class="pure-catalog__foot">
+            <p id="catalogo-conteo" class="pure-small mb-0"></p>
+            <nav id="catalogo-paginacion" aria-label="Páginas del catálogo" hidden>
+              <ul class="pagination pure-pagination mb-0"></ul>
+            </nav>
+          </div>
+          <p class="pure-note mt-3 mb-0">Todos los precios están expresados en MXN. Fotografías ilustrativas. Disponibilidad y materiales sujetos a cambios.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Guia de compra -->
+    <section class="pure-container pb-5 mb-lg-5" aria-labelledby="guia-titulo">
+      <div class="pure-bg-ink pure-box">
+        <p class="pure-eyebrow mb-3">Una guía para elegir</p>
+        <h2 id="guia-titulo" class="pure-h3 mb-3">Encuentra tu punto de partida.</h2>
+        <p class="pure-small mb-4">Filipinas, pantalones y prendas de abrigo.</p>
+        <a class="pure-link" href="./contacto.html">¿Necesitas orientación? Contáctanos <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <!-- Plantilla de tarjeta -->
+    <template id="tpl-producto">
+      <div class="col">
+        <article class="h-100">
+          <a class="pure-card__link" href="#">
+            <span class="d-block pure-card__frame mb-3"><img class="pure-card__media" src="" alt="" width="600" height="800" loading="lazy" decoding="async"></span>
+            <span class="d-block pure-card__meta mb-2" data-field="meta"></span>
+            <h2 class="pure-card__title mb-1" data-field="title"></h2>
+            <p class="pure-card__price mb-2" data-field="price"></p>
+            <ul class="list-inline mb-0" data-field="swatches" aria-label="Colores disponibles"></ul>
+          </a>
+        </article>
+      </div>
+    </template>
+  </main>
+
+  <footer id="footer" class="pure-site-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,73 @@
+/* Acceso y registro */
+.pure-auth {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+.pure-auth__aside {
+  order: 2;
+}
+
+.pure-auth__media {
+  display: none;
+  width: 100%;
+  object-fit: cover;
+  object-position: top center;
+  background-color: #d6d4ce;
+}
+
+@media (min-width: 768px) {
+  .pure-auth__media {
+    display: block;
+  }
+}
+
+@media (min-width: 992px) {
+  .pure-auth__aside {
+    order: 0;
+  }
+
+  .pure-auth--register {
+    grid-template-columns: 30rem 1fr;
+    gap: 5rem;
+  }
+
+  .pure-auth--login {
+    grid-template-columns: 37.5rem 1fr;
+    gap: 6rem;
+  }
+}
+
+.pure-auth--register .pure-auth__media {
+  aspect-ratio: 480 / 660;
+}
+
+.pure-auth--login .pure-auth__media {
+  aspect-ratio: 600 / 670;
+}
+
+/* Requisitos de contrasena */
+.pure-pass-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  font-size: var(--pure-fs-note);
+  color: var(--pure-ink-soft);
+}
+
+.pure-pass-checks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.pure-pass-checks li.is-ok {
+  color: var(--pure-ink);
+  font-weight: 600;
+}
+
+/* Sin hueco mientras no hay alerta */
+#form-registro > .col-12:has(> .alert[hidden]) {
+  display: none;
+}

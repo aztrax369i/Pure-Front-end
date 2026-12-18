@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi carrito | PURE</title>
+  <meta name="description" content="Revisa los productos de tu carrito PURE antes de continuar con la compra.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://www.pure.example/pages/carrito.html">
+  <meta name="theme-color" content="#2e313d">
+
+  <!-- Conexion con la API -->
+  <meta name="pure-api-base" content="http://localhost:8080/api/v1">
+
+  <!-- Vista previa al compartir -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="PURE">
+  <meta property="og:title" content="Mi carrito | PURE">
+  <meta property="og:description" content="Revisa los productos de tu carrito PURE antes de continuar con la compra.">
+  <meta property="og:url" content="https://www.pure.example/pages/carrito.html">
+  <meta property="og:image" content="https://www.pure.example/assets/images/brand/og-pure.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/images/brand/favicon.svg" type="image/svg+xml">
+
+  <!-- Fuentes y librerias -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" crossorigin="anonymous">
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/pages/shop.css">
+
+  <!-- Scripts diferidos -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/pages/cart.page.js"></script>
+</head>
+
+<body data-root="../" data-page="carrito">
+  <header id="navbar" class="pure-site-header">
+    <noscript>
+      <nav class="pure-container py-3 d-flex flex-wrap gap-3" aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a href="../pages/nosotros.html">Nosotros</a>
+        <a href="../pages/contacto.html">Contacto</a>
+        <a href="../pages/productos.html">Productos</a>
+      </nav>
+    </noscript>
+  </header>
+
+  <main id="contenido">
+    <div class="pure-container pt-4 pt-lg-5">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Carrito</li>
+        </ol>
+      </nav>
+    </div>
+
+    <!-- Encabezado del carrito -->
+    <section class="pure-container pt-5 pb-4" aria-labelledby="carrito-titulo">
+      <p class="pure-eyebrow mb-3">Tu selección</p>
+      <h1 id="carrito-titulo" class="pure-display mb-3" tabindex="-1">A un paso de tu jornada.</h1>
+      <p class="pure-lead mb-5 mw-100">Revisa tus prendas, ajusta cantidades y confirma los detalles antes de continuar.</p>
+      <ol class="pure-steps list-unstyled" aria-label="Pasos de compra">
+        <li class="pure-steps__item" aria-current="step">01 / Carrito</li>
+        <li class="pure-steps__item">02 / Datos</li>
+        <li class="pure-steps__item">03 / Confirmación</li>
+      </ol>
+    </section>
+
+    <!-- Productos y resumen -->
+    <section class="pure-container pb-5" aria-label="Productos en tu carrito">
+      <div class="pure-cart">
+        <div>
+          <div class="d-flex justify-content-between align-items-center gap-3 mb-3">
+            <h2 id="carrito-conteo" class="pure-sans fs-6 fw-semibold mb-0" aria-live="polite">0 prendas en tu carrito</h2>
+            <button id="btn-vaciar" type="button" class="btn btn-link pure-small text-body" data-bs-toggle="modal" data-bs-target="#modal-vaciar" disabled>Vaciar carrito</button>
+          </div>
+          <ul id="carrito-lista" class="list-unstyled mb-0"></ul>
+          <div id="carrito-vacio" class="text-center py-5 border-top border-bottom" hidden>
+            <i class="bi bi-bag display-5 text-body-secondary" aria-hidden="true"></i>
+            <p class="pure-h4 mt-3 mb-2">Tu carrito está vacío.</p>
+            <p class="mb-4">Cuando agregues un producto aparecerá aquí con las características que elegiste.</p>
+            <a class="btn btn-primary" href="./productos.html">Ver productos <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+          <a class="pure-link mt-4" href="./productos.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Seguir explorando productos</a>
+          <p class="pure-note mt-4 mb-0">Puedes editar cada prenda antes de continuar. Precios y composición sujetos a cambios.</p>
+        </div>
+
+        <aside aria-labelledby="resumen-titulo">
+          <div class="pure-summary pure-sticky">
+            <h2 id="resumen-titulo" class="pure-h3 mb-4">Tu resumen</h2>
+            <dl class="pure-summary__rows mb-0">
+              <div><dt>Subtotal <span id="resumen-prendas">(0 prendas)</span></dt><dd id="resumen-subtotal">$0.00 MXN</dd></div>
+              <div><dt>Envío</dt><dd>Por calcular</dd></div>
+              <div class="pure-summary__total"><dt>Total provisional</dt><dd id="resumen-total">$0.00 MXN</dd></div>
+            </dl>
+            <p class="pure-note mt-2 mb-4">El costo del total provisional no incluye envío.</p>
+            <a id="btn-checkout" class="btn btn-primary w-100 disabled" href="./checkout.html" aria-disabled="true">Continuar con la compra <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            <p class="pure-note d-flex gap-2 mt-3 mb-0" data-session="guest"><i class="bi bi-lock" aria-hidden="true"></i><span>Inicia sesión o crea una cuenta para preparar tus datos.</span></p>
+            <hr class="pure-rule my-4">
+            <form id="form-envio" novalidate>
+              <label class="form-label" for="cp-envio">Estimar envío · Código postal</label>
+              <input class="form-control" type="text" id="cp-envio" name="cp" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" autocomplete="postal-code" placeholder="Ingresa tu código postal" aria-describedby="cp-ayuda" required>
+              <div class="invalid-feedback">Escribe un código postal de 5 dígitos.</div>
+              <p class="pure-note mt-2 mb-3" id="cp-ayuda" aria-live="polite">Las opciones de entrega están pendientes de definición.</p>
+              <button class="btn btn-outline-dark w-100" type="submit">Consultar disponibilidad <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Ayuda para elegir -->
+    <section class="pure-container pb-5 mb-lg-5" aria-labelledby="ayuda-titulo">
+      <div class="pure-bg-gold pure-box d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-4">
+        <div>
+          <h2 id="ayuda-titulo" class="pure-h3 mb-2">Elegir bien también es preguntar.</h2>
+          <p class="pure-small mb-0">Te orientamos sobre cortes, tallas y materiales antes de tu elección.</p>
+        </div>
+        <a class="btn btn-outline-dark flex-shrink-0" href="./contacto.html">Contáctanos <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+
+    <!-- Confirmacion para vaciar -->
+    <div class="modal fade" id="modal-vaciar" tabindex="-1" aria-labelledby="modal-vaciar-titulo" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-0">
+          <div class="modal-header">
+            <h2 class="modal-title pure-h4" id="modal-vaciar-titulo">¿Vaciar el carrito?</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">Se quitarán todas las prendas de tu selección.</div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Cancelar</button>
+            <button type="button" class="btn btn-primary" id="confirmar-vaciar" data-bs-dismiss="modal">Vaciar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Plantilla de articulo -->
+    <template id="tpl-carrito-item">
+      <li class="pure-cart-item">
+        <img class="pure-cart-item__media" src="" alt="" width="150" height="195" loading="lazy" decoding="async">
+        <div class="pure-cart-item__body">
+          <p class="pure-card__meta mb-2" data-field="meta"></p>
+          <h3 class="pure-cart-item__name mb-2"><a data-field="link" href="#"></a></h3>
+          <p class="pure-small mb-1" data-field="variant"></p>
+          <p class="pure-note mb-3" data-field="material"></p>
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <div class="pure-stepper pure-stepper--sm">
+              <button class="pure-stepper__btn" type="button" data-action="restar" aria-label="Disminuir cantidad"><i class="bi bi-dash" aria-hidden="true"></i></button>
+              <input class="pure-stepper__input" type="number" min="1" max="99" step="1" inputmode="numeric" data-action="cantidad" aria-label="Cantidad">
+              <button class="pure-stepper__btn" type="button" data-action="sumar" aria-label="Aumentar cantidad"><i class="bi bi-plus" aria-hidden="true"></i></button>
+            </div>
+            <a class="pure-cart-item__action" data-field="edit" href="#"><i class="bi bi-pencil-square" aria-hidden="true"></i>Editar</a>
+            <button class="pure-cart-item__action pure-text-red" type="button" data-action="eliminar"><i class="bi bi-trash3-fill" aria-hidden="true"></i>Eliminar</button>
+          </div>
+        </div>
+        <div class="pure-cart-item__price">
+          <span data-field="total"></span>
+          <span class="pure-note d-block" data-field="unit"></span>
+        </div>
+      </li>
+    </template>
+  </main>
+
+  <footer id="footer" class="pure-site-footer"></footer>
+</body>
+</html>

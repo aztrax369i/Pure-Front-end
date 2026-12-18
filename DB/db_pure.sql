@@ -27,7 +27,7 @@ CREATE TABLE usuarios (
     CONSTRAINT fk_usuarios_rol FOREIGN KEY (rol_id) REFERENCES roles(id)
 ) ENGINE=InnoDB;
 
--- 2. CATÁLOGOS DE PRODUCTOS
+-- 2. CATALOGOS DE PRODUCTOS
 
 CREATE TABLE genero (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -36,18 +36,18 @@ CREATE TABLE genero (
 
 CREATE TABLE categorias_prendas (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL UNIQUE, -- Ej: Clínico, Quirúrgico, Hospitalidad, Ejecutivo
+    nombre VARCHAR(100) NOT NULL UNIQUE, -- Ej: Clinico, Quirurgico, Hospitalidad, Ejecutivo
     descripcion VARCHAR(255)
 ) ENGINE=InnoDB;
 
 CREATE TABLE tipos_prendas (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL UNIQUE -- Ej: Filipina, Pantalón, Chaleco, Chamarra, Saco, Cubrepolvos
+    nombre VARCHAR(100) NOT NULL UNIQUE -- Ej: Filipina, Pantalon, Chaleco, Chamarra, Saco, Cubrepolvos
 ) ENGINE=InnoDB;
 
 CREATE TABLE materiales (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,
-    nombre VARCHAR(100) NOT NULL UNIQUE, -- Ej: Poliéster Stretch, Algodón, Antifluido
+    nombre VARCHAR(100) NOT NULL UNIQUE, -- Ej: Poliester Stretch, Algodon, Antifluido
     composicion VARCHAR(150)
 ) ENGINE=InnoDB;
 

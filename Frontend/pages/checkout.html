@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datos de compra | PURE</title>
+  <meta name="description" content="Captura tu dirección de envío y elige el método de pago de tu pedido PURE.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://www.pure.example/pages/checkout.html">
+  <meta name="theme-color" content="#2e313d">
+
+  <!-- Conexion con la API -->
+  <meta name="pure-api-base" content="http://localhost:8080/api/v1">
+
+  <!-- Vista previa al compartir -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="PURE">
+  <meta property="og:title" content="Datos de compra | PURE">
+  <meta property="og:description" content="Captura tu dirección de envío y elige el método de pago de tu pedido PURE.">
+  <meta property="og:url" content="https://www.pure.example/pages/checkout.html">
+  <meta property="og:image" content="https://www.pure.example/assets/images/brand/og-pure.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/images/brand/favicon.svg" type="image/svg+xml">
+
+  <!-- Fuentes y librerias -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" crossorigin="anonymous">
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/pages/shop.css">
+
+  <!-- Scripts diferidos -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/pages/checkout.page.js"></script>
+</head>
+
+<body data-root="../" data-page="checkout">
+  <header id="navbar" class="pure-site-header">
+    <noscript>
+      <nav class="pure-container py-3 d-flex flex-wrap gap-3" aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a href="../pages/nosotros.html">Nosotros</a>
+        <a href="../pages/contacto.html">Contacto</a>
+        <a href="../pages/productos.html">Productos</a>
+      </nav>
+    </noscript>
+  </header>
+
+  <main id="contenido">
+    <div class="pure-container pt-4 pt-lg-5">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+          <li class="breadcrumb-item"><a href="./carrito.html">Carrito</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Datos de compra</li>
+        </ol>
+      </nav>
+    </div>
+
+    <!-- Encabezado de compra -->
+    <section class="pure-container pt-5 pb-4" aria-labelledby="checkout-titulo">
+      <p class="pure-eyebrow mb-3">Finaliza tu pedido</p>
+      <h1 id="checkout-titulo" class="pure-display mb-3">Datos de envío y pago.</h1>
+      <p class="pure-lead mb-5 mw-100">Confirma la dirección de entrega y elige cómo quieres pagar tu selección.</p>
+      <ol class="pure-steps list-unstyled" aria-label="Pasos de compra">
+        <li class="pure-steps__item">01 / Carrito</li>
+        <li class="pure-steps__item" data-step="datos" aria-current="step">02 / Datos</li>
+        <li class="pure-steps__item" data-step="confirmacion">03 / Confirmación</li>
+      </ol>
+    </section>
+
+    <!-- Carrito vacio -->
+    <section id="checkout-vacio" class="pure-container py-5 text-center" hidden>
+      <h2 class="pure-h3">No hay productos para comprar.</h2>
+      <p class="mb-4">Agrega productos a tu carrito para continuar.</p>
+      <a class="btn btn-primary" href="./productos.html">Ver productos <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    </section>
+
+    <!-- Formulario de compra -->
+    <section id="checkout-contenido" class="pure-container pb-5 mb-lg-4" hidden>
+      <div class="pure-cart">
+        <div>
+          <form id="form-checkout" class="d-flex flex-column gap-4" novalidate>
+            <div id="checkout-alerta" class="alert alert-danger mb-0" role="alert" tabindex="-1" hidden></div>
+
+            <fieldset class="row g-3">
+              <legend class="pure-h4 mb-2">Dirección de envío</legend>
+              <div class="col-12 col-md-7">
+                <label class="form-label" for="nombreCompleto">Nombre de quien recibe *</label>
+                <input class="form-control" id="nombreCompleto" name="nombreCompleto" type="text" autocomplete="name" maxlength="100" required aria-describedby="nombreCompleto-error">
+                <div class="invalid-feedback" id="nombreCompleto-error">Escribe el nombre de quien recibe.</div>
+              </div>
+              <div class="col-12 col-md-5">
+                <label class="form-label" for="telefono">Teléfono *</label>
+                <input class="form-control" id="telefono" name="telefono" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="10 dígitos" required aria-describedby="telefono-error">
+                <div class="invalid-feedback" id="telefono-error">Escribe 10 dígitos sin espacios.</div>
+              </div>
+              <div class="col-12">
+                <label class="form-label" for="calle">Calle y número *</label>
+                <input class="form-control" id="calle" name="calle" type="text" autocomplete="address-line1" maxlength="90" required aria-describedby="calle-error">
+                <div class="invalid-feedback" id="calle-error">Escribe la calle y el número.</div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="colonia">Colonia *</label>
+                <input class="form-control" id="colonia" name="colonia" type="text" autocomplete="address-line2" maxlength="60" required aria-describedby="colonia-error">
+                <div class="invalid-feedback" id="colonia-error">Escribe la colonia.</div>
+              </div>
+              <div class="col-12 col-md-6">
+                <label class="form-label" for="ciudad">Ciudad o municipio *</label>
+                <input class="form-control" id="ciudad" name="ciudad" type="text" autocomplete="address-level2" maxlength="50" required aria-describedby="ciudad-error">
+                <div class="invalid-feedback" id="ciudad-error">Escribe la ciudad.</div>
+              </div>
+              <div class="col-12 col-md-7">
+                <label class="form-label" for="estado">Estado *</label>
+                <select class="form-select" id="estado" name="estado" autocomplete="address-level1" required aria-describedby="estado-error">
+                  <option value="">Selecciona un estado</option>
+                      <option>Aguascalientes</option>
+                      <option>Baja California</option>
+                      <option>Baja California Sur</option>
+                      <option>Campeche</option>
+                      <option>Chiapas</option>
+                      <option>Chihuahua</option>
+                      <option>Ciudad de México</option>
+                      <option>Coahuila</option>
+                      <option>Colima</option>
+                      <option>Durango</option>
+                      <option>Estado de México</option>
+                      <option>Guanajuato</option>
+                      <option>Guerrero</option>
+                      <option>Hidalgo</option>
+                      <option>Jalisco</option>
+                      <option>Michoacán</option>
+                      <option>Morelos</option>
+                      <option>Nayarit</option>
+                      <option>Nuevo León</option>
+                      <option>Oaxaca</option>
+                      <option>Puebla</option>
+                      <option>Querétaro</option>
+                      <option>Quintana Roo</option>
+                      <option>San Luis Potosí</option>
+                      <option>Sinaloa</option>
+                      <option>Sonora</option>
+                      <option>Tabasco</option>
+                      <option>Tamaulipas</option>
+                      <option>Tlaxcala</option>
+                      <option>Veracruz</option>
+                      <option>Yucatán</option>
+                      <option>Zacatecas</option>
+                </select>
+                <div class="invalid-feedback" id="estado-error">Selecciona un estado.</div>
+              </div>
+              <div class="col-12 col-md-5">
+                <label class="form-label" for="codigoPostal">Código postal *</label>
+                <input class="form-control" id="codigoPostal" name="codigoPostal" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" required aria-describedby="codigoPostal-error">
+                <div class="invalid-feedback" id="codigoPostal-error">El código postal tiene 5 dígitos.</div>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend class="pure-h4 mb-3">Método de pago</legend>
+              <div class="list-group pure-pay">
+                <label class="list-group-item d-flex gap-3 py-3">
+                  <input class="form-check-input flex-shrink-0" type="radio" name="metodoPago" value="TARJETA" required checked>
+                  <span><span class="fw-semibold d-block">Tarjeta de crédito o débito</span><span class="pure-note">Se captura en la pasarela segura. PURE no almacena datos de tarjeta.</span></span>
+                </label>
+                <label class="list-group-item d-flex gap-3 py-3">
+                  <input class="form-check-input flex-shrink-0" type="radio" name="metodoPago" value="TRANSFERENCIA">
+                  <span><span class="fw-semibold d-block">Transferencia bancaria</span><span class="pure-note">Recibirás la referencia al confirmar el pedido.</span></span>
+                </label>
+                <label class="list-group-item d-flex gap-3 py-3">
+                  <input class="form-check-input flex-shrink-0" type="radio" name="metodoPago" value="EFECTIVO">
+                  <span><span class="fw-semibold d-block">Pago en efectivo</span><span class="pure-note">Paga en tienda de conveniencia con tu referencia.</span></span>
+                </label>
+              </div>
+              <div class="invalid-feedback" id="metodoPago-error">Elige un método de pago.</div>
+            </fieldset>
+
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="aceptaTerminos" name="aceptaTerminos" required aria-describedby="aceptaTerminos-error">
+              <label class="form-check-label" for="aceptaTerminos">Acepto los términos de compra y el aviso de privacidad. *</label>
+              <div class="invalid-feedback" id="aceptaTerminos-error">Debes aceptar para continuar.</div>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row gap-2">
+              <button type="submit" class="btn btn-primary">Confirmar pedido <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+              <a class="btn btn-outline-dark" href="./carrito.html"><i class="bi bi-arrow-left" aria-hidden="true"></i> Volver al carrito</a>
+            </div>
+          </form>
+        </div>
+
+        <aside aria-labelledby="checkout-resumen-titulo">
+          <div class="pure-summary pure-sticky">
+            <h2 id="checkout-resumen-titulo" class="pure-h3 mb-4">Tu pedido</h2>
+            <ul id="checkout-items" class="list-unstyled pure-small mb-3"></ul>
+            <dl class="pure-summary__rows mb-0">
+              <div><dt>Subtotal</dt><dd id="checkout-subtotal">$0.00 MXN</dd></div>
+              <div><dt>Envío</dt><dd>Lo confirma la tienda</dd></div>
+              <div class="pure-summary__total"><dt>Total estimado</dt><dd id="checkout-total">$0.00 MXN</dd></div>
+            </dl>
+            <p class="pure-note mt-2 mb-0">El total final lo calcula el servidor con precios vigentes.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pedido confirmado -->
+    <section id="confirmacion" class="pure-container py-5" hidden tabindex="-1" aria-labelledby="confirmacion-titulo">
+      <div class="col-lg-8 mx-auto text-center">
+        <i class="bi bi-check2-circle display-3 text-primary" aria-hidden="true"></i>
+        <h2 id="confirmacion-titulo" class="pure-h2 mt-3">Pedido confirmado.</h2>
+        <p class="mb-4">Te enviaremos los detalles a tu correo.</p>
+        <dl class="row text-start pure-summary mx-0 pure-small">
+          <dt class="col-5">Número de pedido</dt><dd class="col-7" id="conf-pedido"></dd>
+          <dt class="col-5">Total</dt><dd class="col-7" id="conf-total"></dd>
+          <dt class="col-5">Estado del pago</dt><dd class="col-7" id="conf-estado"></dd>
+          <dt class="col-5">Referencia</dt><dd class="col-7 text-break mb-0" id="conf-referencia"></dd>
+        </dl>
+        <a class="btn btn-primary mt-3" href="./productos.html">Seguir comprando <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" class="pure-site-footer"></footer>
+</body>
+</html>
