@@ -1,0 +1,111 @@
+/* Contacto nosotros y acceso */
+
+/* Canales y formulario */
+.pure-contact {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 992px) {
+  .pure-contact {
+    grid-template-columns: 27.5rem 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+}
+
+.pure-channel {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--pure-line-strong);
+}
+
+.pure-channel:first-child {
+  padding-top: 0;
+}
+
+.pure-channel__title {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 0.875rem;
+  font-family: var(--pure-font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.pure-channel__title .bi {
+  color: var(--pure-red);
+  font-size: 1.125rem;
+}
+
+.pure-channel__value {
+  color: var(--pure-ink);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+a.pure-channel__value:hover {
+  color: var(--pure-red);
+  text-decoration: underline;
+}
+
+/* Presentacion de nosotros */
+.pure-about__media {
+  width: 100%;
+  max-width: 37.5rem;
+  aspect-ratio: 600 / 570;
+  object-fit: cover;
+  border: 1px solid var(--pure-ink);
+}
+
+/* Mision vision y valores */
+.pure-pillar {
+  height: 100%;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--pure-line-strong);
+}
+
+.pure-dash-list {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.pure-dash-list li::before {
+  content: "- ";
+}
+
+/* Tarjeta de integrante */
+.pure-member__photo {
+  width: 100%;
+  aspect-ratio: 408 / 360;
+  object-fit: cover;
+  object-position: center 20%;
+  margin-bottom: 1.5rem;
+  background-color: #d6d4ce;
+}
+
+.pure-member__name {
+  font-family: var(--pure-font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-bottom: 0.5rem;
+}
+
+.pure-member__role {
+  color: var(--pure-red);
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.pure-legal {
+  font-size: 0.625rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pure-ink-soft);
+}

@@ -1,0 +1,130 @@
+/* Portada a sangre derecha */
+.pure-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.pure-hero__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.5rem, 6.4vw, 5.75rem) var(--pure-gutter) 3rem;
+}
+
+.pure-hero__media {
+  aspect-ratio: 790 / 690;
+  overflow: hidden;
+}
+
+@media (min-width: 992px) {
+  .pure-hero {
+    grid-template-columns: 45fr 55fr;
+  }
+
+  .pure-hero__text {
+    padding-left: max(var(--pure-gutter), calc((100vw - var(--pure-max)) / 2 + var(--pure-gutter)));
+    padding-right: 3rem;
+  }
+}
+
+/* Atributos numerados */
+.pure-pillars {
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--pure-line-strong);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* Tarjeta de corte */
+.pure-cut {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.pure-cut__media {
+  width: 100%;
+  aspect-ratio: 415 / 460;
+  object-fit: cover;
+  object-position: top center;
+  margin-bottom: 1.5rem;
+  background-color: #d6d4ce;
+}
+
+.pure-cut__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.pure-cut__head .bi {
+  font-size: 1.25rem;
+  transition: transform 0.2s ease;
+}
+
+.pure-cut:hover .pure-cut__head .bi,
+.pure-cut:focus-visible .pure-cut__head .bi {
+  color: var(--pure-red);
+  transform: translate(2px, -2px);
+}
+
+.pure-eyebrow--tight {
+  letter-spacing: 0.12em;
+}
+
+/* Foto horizontal de producto */
+.pure-card__media--wide {
+  aspect-ratio: 411 / 360;
+}
+
+/* Bloque dividido a sangre */
+.pure-split {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.pure-split__media {
+  aspect-ratio: 720 / 560;
+  overflow: hidden;
+}
+
+.pure-split__panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--pure-gutter);
+}
+
+@media (min-width: 992px) {
+  .pure-split {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .pure-split__panel {
+    padding-inline: 4.5rem max(var(--pure-gutter), calc((100vw - var(--pure-max)) / 2 + var(--pure-gutter)));
+  }
+}
+
+/* Fotos de vocacion e historia */
+.pure-media--vocation {
+  height: auto; /* Respeta la proporcion 624/380 */
+  aspect-ratio: 624 / 380;
+}
+
+.pure-media--story {
+  max-width: 35rem;
+  aspect-ratio: 560 / 430;
+}
+
+/* Banda dorada */
+.pure-gold-title {
+  font-size: clamp(2rem, 3.5vw, 3.125rem);
+}
+
+/* Llamada final centrada */
+.pure-cta {
+  border-top: 1px solid var(--pure-line-strong);
+  padding-block: var(--pure-section-y);
+}

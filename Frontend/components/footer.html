@@ -1,71 +1,50 @@
-<div class="footer-container py-5 px-5">
-    
-    <!-- Sección superior -->
-    <div class="footer-top row row-cols-2 row-cols-md-2 row-cols-lg-4 g-3">
-        
-        <!-- Descripcion -->
-        <div class="footer-description col d-flex flex-column gap-4">
-            <a href="index.html">
-                <img src="./assets/images/logo-secundario.png" alt="Logo Secundario">
-            </a>
-            <h4 class="fw-normal">
-                Uniformes profesionales. Presencia, precisión y propósito.
-            </h4>
-            <h5 class="fw-normal">
-                © 2026 Pure Todos los derechos reservados.
-            </h5>
-        </div>
+<div class="pure-footer">
+  <div class="pure-container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-12 col-lg-4">
+        <a class="d-inline-block mb-4" href="{{root}}index.html">
+          <img class="pure-footer__wordmark" src="{{root}}assets/images/brand/logo-secundario.webp" alt="PURE" width="200" height="47" loading="lazy" decoding="async">
+        </a>
+        <p class="mb-3">Uniformes profesionales.<br>Presencia, precisión y propósito.</p>
+        <p class="mb-0 pure-footer__muted pure-small">© <span data-year>2026</span> Pure. Todos los derechos reservados.</p>
+      </div>
 
-        <!-- Navegación -->
-        <div class="footer-navigation col">
-            <h5 class="title-footer fw-semibold">Explorar</h5>
-            <ul class="list-unstyled">
-                <li><a href="./index.html">Inicio</a></li>
-                <li><a href="./pages/about.html">Nosotros</a></li>
-                <li><a href="./pages/contact.html">Contacto</a></li>
-                <li><a href="./pages/product.html">Productos</a></li>
-            </ul>
-        </div>
+      <nav class="col-6 col-md-4 col-lg-3" aria-labelledby="footer-explorar">
+        <h2 class="pure-footer__title" id="footer-explorar">Explorar</h2>
+        <ul class="list-unstyled d-grid gap-2 mb-0">
+          <li><a class="pure-footer__link" href="{{root}}index.html">Inicio</a></li>
+          <li><a class="pure-footer__link" href="{{root}}pages/nosotros.html">Nosotros</a></li>
+          <li><a class="pure-footer__link" href="{{root}}pages/contacto.html">Contacto</a></li>
+          <li><a class="pure-footer__link" href="{{root}}pages/productos.html">Productos</a></li>
+        </ul>
+      </nav>
 
-        <!-- Acciones -->
-        <div class="footer-actions col">
-            <h5 class="title-footer fw-semibold">Tu cuenta</h5>
-            <ul class="list-unstyled">
-                <li><a href="./pages/login.html">Iniciar sesión</a></li>
-                <li><a href="./pages/login.html">Crear cuenta</a></li>
-                <li><a href="./pages/shopping_cart.html">Carrito</a></li>
-            </ul>
-        </div>
+      <nav class="col-6 col-md-4 col-lg-3" aria-labelledby="footer-cuenta">
+        <h2 class="pure-footer__title" id="footer-cuenta">Tu cuenta</h2>
+        <ul class="list-unstyled d-grid gap-2 mb-0">
+          <li><a class="pure-footer__link" href="{{root}}pages/iniciar-sesion.html" data-login-link>Iniciar sesión</a></li>
+          <li><a class="pure-footer__link" href="{{root}}pages/registro.html">Crear cuenta</a></li>
+          <li><a class="pure-footer__link" href="{{root}}pages/carrito.html">Carrito</a></li>
+        </ul>
+      </nav>
 
-        <!-- Ayuda -->
-        <div class="footer-help col">
-            <h5 class="title-footer fw-semibold">Te acompañamos</h5>
-            <ul class="list-unstyled">
-                <li><a href="./pages/contact.html">Contáctanos</a></li>
-                <li><a href="../assets/documents/Tablas de Medidas _20261113_225308_0000 (1).pdf" download>Guía de tallas</a></li>
-                <li><a href="">Cuidado de prendas</a></li>
-            </ul>
-            <div class="footer-rrss d-flex align-items gap-2">
-                <a href="https://www.facebook.com/share/1Yd6AJCxvu/">
-                    <img src="./assets/icons/ic-facebook.png" alt="Icono Facebook">
-                </a>
-                <a href="https://www.instagram.com/uniformespure?vrfl=Ymp3NTduYmJsYnZ5">
-                    <img src="./assets/icons/ic-instagram.png" alt="Icono Instagram">
-                </a>
-                <a href="https://wa.me">
-                    <img src="./assets/icons/ic-whatsapp.png" alt="Icono Whatsapp">
-                </a>
-            </div>
-        </div>
+      <div class="col-12 col-md-4 col-lg-2">
+        <h2 class="pure-footer__title" id="footer-ayuda">Te acompañamos</h2>
+        <ul class="list-unstyled d-grid gap-2 mb-4" aria-labelledby="footer-ayuda">
+          <li><a class="pure-footer__link" href="{{root}}pages/contacto.html">Contáctanos</a></li>
+          <li><a class="pure-footer__link" href="{{root}}pages/contacto.html#faq-tallas">Guía de tallas</a></li>
+          <li><a class="pure-footer__link" href="{{root}}pages/contacto.html#faq-cuidado">Cuidado de prendas</a></li>
+        </ul>
+        <ul class="list-unstyled d-flex gap-2 mb-0">
+          <li><a class="pure-social pure-social--fb" href="https://www.facebook.com/share/1Yd6AJCxvu/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de PURE"><i class="bi bi-facebook" aria-hidden="true"></i></a></li>
+          <li><a class="pure-social pure-social--ig" href="https://www.instagram.com/uniformespure" target="_blank" rel="noopener noreferrer" aria-label="Instagram de PURE"><i class="bi bi-instagram" aria-hidden="true"></i></a></li>
+          <li><a class="pure-social pure-social--wa" href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de PURE"><i class="bi bi-whatsapp" aria-hidden="true"></i></a></li>
+        </ul>
+      </div>
     </div>
 
-    <!-- Sección inferior -->
-    <div class="footer-bottom d-flex flex-column row">
-        <div class="col-12 col-lg-11 border-top border-white my-5 mx-2"></div>
-        <div class="col-12 col-lg-3">
-            <p class="w-100">
-                PURE · Prohibido su uso y reproducción parcial y/o total Precios, disponibilidad y composición: sujetos a cambios sin previo aviso.
-            </p>
-        </div>
-    </div>
+    <hr class="pure-footer__rule my-4">
+    <p class="pure-footer__legal mb-1">PURE · Prohibido su uso y reproducción parcial y/o total</p>
+    <p class="pure-footer__legal mb-0">Precios, disponibilidad y composición: sujetos a cambios sin previo aviso.</p>
+  </div>
 </div>

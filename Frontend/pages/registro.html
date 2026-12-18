@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear cuenta | PURE</title>
+  <meta name="description" content="Crea tu cuenta PURE para comprar uniformes y dar seguimiento a tus pedidos.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://www.pure.example/pages/registro.html">
+  <meta name="theme-color" content="#2e313d">
+
+  <!-- Conexion con la API -->
+  <meta name="pure-api-base" content="http://localhost:8080/api/v1">
+
+  <!-- Vista previa al compartir -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:site_name" content="PURE">
+  <meta property="og:title" content="Crear cuenta | PURE">
+  <meta property="og:description" content="Crea tu cuenta PURE para comprar uniformes y dar seguimiento a tus pedidos.">
+  <meta property="og:url" content="https://www.pure.example/pages/registro.html">
+  <meta property="og:image" content="https://www.pure.example/assets/images/brand/og-pure.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/images/brand/favicon.svg" type="image/svg+xml">
+
+  <!-- Fuentes y librerias -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" crossorigin="anonymous">
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="../css/theme.css">
+  <link rel="stylesheet" href="../css/pages/auth.css">
+
+  <!-- Scripts diferidos -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
+  <script type="module" src="../js/main.js"></script>
+  <script type="module" src="../js/pages/register.page.js"></script>
+</head>
+
+<body data-root="../" data-page="auth-register">
+  <header id="navbar" class="pure-site-header">
+    <noscript>
+      <nav class="pure-container py-3 d-flex flex-wrap gap-3" aria-label="Principal">
+        <a href="../index.html">Inicio</a>
+        <a href="../pages/nosotros.html">Nosotros</a>
+        <a href="../pages/contacto.html">Contacto</a>
+        <a href="../pages/productos.html">Productos</a>
+      </nav>
+    </noscript>
+  </header>
+
+  <main id="contenido">
+    <div class="pure-container pt-4 pt-lg-5">
+      <nav aria-label="Ruta de navegación">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="../index.html">Inicio</a></li>
+          <li class="breadcrumb-item">Cuenta</li>
+          <li class="breadcrumb-item active" aria-current="page">Crear cuenta</li>
+        </ol>
+      </nav>
+    </div>
+
+    <div class="pure-container pt-4 pb-5 mb-lg-4">
+      <div class="pure-auth pure-auth--register">
+        <!-- Imagen y mensaje de marca -->
+        <aside class="pure-auth__aside" aria-label="Tu espacio PURE">
+          <img class="pure-auth__media" src="../assets/images/auth/registro.webp" width="480" height="660" alt="" decoding="async">
+          <div class="pure-bg-ink pure-box">
+            <p class="pure-eyebrow mb-3">Tu espacio PURE</p>
+            <p class="pure-h3 pure-serif mb-3">Una cuenta. Tu selección.</p>
+            <p class="pure-small mb-4">Un punto de partida para organizar tus datos y acompañar tus próximas elecciones profesionales.</p>
+            <hr class="pure-footer__rule my-3">
+            <p class="pure-note mb-0">Formulario de registro de cuenta. Para consultas sobre prendas, visita <a class="pure-text-gold" href="./contacto.html">Contáctanos</a>.</p>
+          </div>
+        </aside>
+
+        <div class="pure-auth__panel">
+          <!-- Formulario de registro -->
+          <p class="pure-eyebrow mb-3">Bienvenido a PURE</p>
+          <h1 class="pure-display mb-3">Crea tu cuenta.</h1>
+          <p class="pure-small mb-2">¿Ya tienes cuenta? <a class="pure-link pure-link--inline" href="./iniciar-sesion.html">Iniciar sesión <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></p>
+          <p class="pure-note mb-4">* Campos obligatorios</p>
+
+          <form id="form-registro" class="row g-4" novalidate>
+            <div class="col-12">
+              <div id="registro-alerta" class="alert alert-danger mb-0" role="alert" tabindex="-1" hidden></div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="nombre">Nombre *</label>
+              <input class="form-control" id="nombre" name="nombre" type="text" autocomplete="given-name" maxlength="100" placeholder="Tu nombre" required aria-describedby="nombre-error">
+              <div class="invalid-feedback" id="nombre-error">Escribe tu nombre.</div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="apellido">Apellidos *</label>
+              <input class="form-control" id="apellido" name="apellido" type="text" autocomplete="family-name" maxlength="100" placeholder="Tus apellidos" required aria-describedby="apellido-error">
+              <div class="invalid-feedback" id="apellido-error">Escribe tus apellidos.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="email">Correo electrónico *</label>
+              <div class="pure-input-icon">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="150" placeholder="nombre@ejemplo.com" required aria-describedby="email-ayuda email-error">
+                <div class="invalid-feedback" id="email-error">Escribe un correo válido.</div>
+              </div>
+              <div class="form-text" id="email-ayuda">Usarás este correo para acceder a tu cuenta de cliente.</div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="telefono">Teléfono <span class="fw-normal">(opcional)</span></label>
+              <input class="form-control" id="telefono" name="telefono" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="Tu teléfono, 10 dígitos" aria-describedby="telefono-error">
+              <div class="invalid-feedback" id="telefono-error">Escribe 10 dígitos sin espacios.</div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label" for="sector">Sector profesional <span class="fw-normal">(opcional)</span></label>
+              <select class="form-select pure-select-start" id="sector" name="sector">
+                <option value="">Prefiero no decirlo</option>
+                <option value="MEDICINA">Médico</option>
+                <option value="ENFERMERIA">Enfermería</option>
+                <option value="ODONTOLOGIA">Odontología</option>
+                <option value="VETERINARIA">Veterinaria</option>
+                <option value="OTRO">Otro</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="password">Contraseña *</label>
+              <div class="pure-input-icon pure-input-icon--action">
+                <i class="bi bi-lock" aria-hidden="true"></i>
+                <input class="form-control" id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required aria-describedby="password-ayuda password-checks password-error">
+                <button class="pure-input-icon__action" type="button" data-toggle-password="password" aria-label="Mostrar contraseña" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                <div class="invalid-feedback" id="password-error">Revisa los requisitos de la contraseña.</div>
+              </div>
+              <div class="form-text" id="password-ayuda">Usa al menos 8 caracteres, una letra y un número.</div>
+              <ul class="pure-pass-checks list-unstyled mt-2 mb-0" id="password-checks" aria-live="polite">
+                <li data-check="largo"><i class="bi bi-dot" aria-hidden="true"></i>Longitud válida</li>
+                <li data-check="mezcla"><i class="bi bi-dot" aria-hidden="true"></i>Incluye letras y números</li>
+              </ul>
+            </div>
+            <div class="col-12">
+              <label class="form-label" for="confirmPassword">Confirmar contraseña *</label>
+              <div class="pure-input-icon">
+                <i class="bi bi-lock" aria-hidden="true"></i>
+                <input class="form-control" id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" maxlength="72" required aria-describedby="confirmPassword-error">
+                <div class="invalid-feedback" id="confirmPassword-error">Las contraseñas no coinciden. Vuelve a escribirla.</div>
+              </div>
+            </div>
+            <div class="col-12">
+              <hr class="pure-rule mb-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="aceptaTerminos" name="aceptaTerminos" required aria-describedby="aceptaTerminos-error">
+                <label class="form-check-label pure-small" for="aceptaTerminos">Acepto los términos de uso y el aviso de privacidad para crear mi cuenta. *</label>
+                <div class="invalid-feedback" id="aceptaTerminos-error">Debes aceptar para continuar.</div>
+              </div>
+              <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" id="aceptaNovedades" name="aceptaNovedades">
+                <label class="form-check-label pure-small" for="aceptaNovedades">Quiero recibir novedades de la colección PURE (opcional).</label>
+              </div>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-primary w-100">Crear cuenta <i class="bi bi-arrow-up-right" aria-hidden="true"></i></button>
+              <p class="pure-note pure-text-red mt-3 mb-0" id="registro-pendiente">Completa los campos obligatorios y acepta los términos para continuar.</p>
+            </div>
+            <p class="col-12 pure-note mb-0">Tus datos personales se tratan conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer" class="pure-site-footer"></footer>
+</body>
+</html>
